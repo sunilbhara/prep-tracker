@@ -1,0 +1,16 @@
+node_modules
+dist
+.env.local
+.env.*.local
+*.log
+.supabase
+
+# tooling state
+.claude/
+supabase/.branches/
+supabase/.temp/
+*.tsbuildinfo
+
+# private build notes
+data/BUILD_BRIEF.md
+.playwright-mcp/

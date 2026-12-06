@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+/* Palette tokens. Dark is the default; `.light` on <html> switches. */
+:root {
+  --c-bg: #0e0f11;
+  --c-surface: #16181b;
+  --c-surface-hover: #1d2024;
+  --c-border: #26292e;
+  --c-text: #ecedee;
+  --c-text-muted: #9ba1a6;
+  --c-accent: #e8a33d;
+  --c-success: #4caf7a;
+  --c-warning: #d29922;
+  --c-danger: #e5534b;
+  --c-info: #58a6ff;
+  --c-prep: #3dbfae;
+  color-scheme: dark;
+}
+
+:root.light {
+  --c-bg: #fafaf9;
+  --c-surface: #ffffff;
+  --c-surface-hover: #f4f4f2;
+  --c-border: #e7e5e4;
+  --c-text: #1c1917;
+  --c-text-muted: #6b6661;
+  --c-accent: #9a6412;
+  --c-success: #2f7d52;
+  --c-warning: #9a6700;
+  --c-danger: #c0392b;
+  --c-info: #1f6feb;
+  --c-prep: #0e7c70;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-hover: var(--c-surface-hover);
+  --color-border: var(--c-border);
+  --color-text: var(--c-text);
+  --color-muted: var(--c-text-muted);
+  --color-accent: var(--c-accent);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+  --color-info: var(--c-info);
+  --color-prep: var(--c-prep);
+
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-ctl: 4px;
+  --radius-panel: 6px;
+
+  --text-body: 14px;
+  --text-table: 13px;
+  --text-title: 20px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: var(--c-border);
+  }
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--c-accent) 30%, transparent);
+  }
+  a {
+    color: var(--c-info);
+  }
+}
+
+/* Numbers, dates, counts always in mono with tabular figures. */
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.93em;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--c-text-muted);
+  border: 1px solid var(--c-border);
+  border-radius: 3px;
+  padding: 0 4px;
+  line-height: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -38,6 +38,7 @@
     "@vite-pwa/assets-generator": "^2.0.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
+    "simple-icons": "^16.40.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.1",

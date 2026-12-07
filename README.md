@@ -33,7 +33,7 @@ Cadence does the bookkeeping for both. You open one screen, work the list, and l
 - **Today**: the day's new problems, due revisions (oldest first), catch-up items and one study topic for tonight. Log each as Clean, Struggled or Failed with one key.
 - **Spaced repetition**: a solved problem comes back after 1, 3, 7 and 21 days, then counts as mastered. A struggle repeats the same interval; a failure starts again at 1 day.
 - **Adaptive days**: mark a light day and the plan shrinks. After a missed day, the next one is a comeback day that starts with an easy win. Nothing is ever silently dropped: trimmed work is listed.
-- **Checkpoints and re-planning**: dated goals (for example "Heaps, Greedy and backlog done by 3 Jan"). The Sunday review proposes pulling work forward or pushing it back.
+- **Checkpoints and re-planning**: dated goals (for example "DP done by 27 Dec"). The Sunday review proposes pulling work forward or pushing it back.
 - **Problems and Prep**: the whole problem bank (A2Z sheet, 400+ problems) with topic and subtopic filters, and a second track for CS fundamentals, LLD and HLD.
 - **Progress**: solved against the plan line, week-by-week targets and a 2-minute Sunday review.
 

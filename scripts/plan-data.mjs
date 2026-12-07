@@ -1,4 +1,6 @@
 // The 16-week DSA plan (BUILD_BRIEF.md). Weeks 1-8 hold new problems.
+// The weeks below set how many new problems each week holds. The order inside them is set by
+// engine.reorder_plan (migration 0011): DP, Graphs, Tries, Heaps, Greedy, then the rest.
 // `q` points at an existing Striver sheet row (Q No.); otherwise the problem is added.
 // lc = LeetCode slug, gfg = GFG path. dup = near-duplicate group (catch-up trim rule 3).
 
@@ -221,8 +223,9 @@ export const PLAN = {
 }
 
 export const CHECKPOINTS = [
-  ['heaps-greedy', '2027-01-03', 'Heaps, Greedy and backlog done'],
-  ['dp-graphs', '2027-01-24', 'DP and Graphs done'],
+  ['dp', '2026-12-27', 'DP done'],
+  ['graphs', '2027-01-10', 'Graphs done'],
+  ['tries-heaps-greedy', '2027-01-24', 'Tries, Heaps and Greedy done'],
   ['a2z-100', '2027-01-31', 'A2Z sheet 100%'],
   ['interview-ready', '2027-02-14', 'Interview-ready test'],
   ['mocks-loops', '2027-02-28', '4+ mocks, 3+ interview loops'],

@@ -1,0 +1,1066 @@
+{
+ "27": {
+  "lc": "https://leetcode.com/problems/maximum-subarray/",
+  "gfg": "https://www.geeksforgeeks.org/problems/kadanes-algorithm-1587115620/0"
+ },
+ "30": {
+  "lc": "https://leetcode.com/problems/rearrange-array-elements-by-sign/",
+  "gfg": "https://www.geeksforgeeks.org/problems/array-of-alternate-ve-and-ve-nos1401/1"
+ },
+ "31": {
+  "lc": "https://leetcode.com/problems/next-permutation/",
+  "gfg": "https://www.geeksforgeeks.org/problems/next-permutation5226/1",
+  "art": "https://takeuforward.org/data-structure/next_permutation-find-next-lexicographically-greater-permutation/"
+ },
+ "32": {
+  "gfg": "https://www.geeksforgeeks.org/problems/leaders-in-an-array-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/leaders-in-an-array/"
+ },
+ "33": {
+  "lc": "https://leetcode.com/problems/longest-consecutive-sequence/",
+  "gfg": "https://www.geeksforgeeks.org/problems/longest-consecutive-subsequence2449/0",
+  "art": "https://takeuforward.org/data-structure/longest-consecutive-sequence-in-an-array/"
+ },
+ "34": {
+  "lc": "https://leetcode.com/problems/set-matrix-zeroes/",
+  "gfg": "https://www.geeksforgeeks.org/problems/make-zeroes4042/1",
+  "art": "https://takeuforward.org/data-structure/set-matrix-zero/"
+ },
+ "35": {
+  "lc": "https://leetcode.com/problems/rotate-image/",
+  "gfg": "https://www.geeksforgeeks.org/problems/rotate-by-90-degree-1587115621/1",
+  "art": "https://takeuforward.org/data-structure/rotate-image-by-90-degree/"
+ },
+ "36": {
+  "lc": "https://leetcode.com/problems/spiral-matrix/",
+  "gfg": "https://www.geeksforgeeks.org/problems/spiral-matrix--141631/1",
+  "art": "https://takeuforward.org/data-structure/spiral-traversal-of-matrix/"
+ },
+ "37": {
+  "lc": "https://leetcode.com/problems/subarray-sum-equals-k/",
+  "gfg": "https://www.geeksforgeeks.org/problems/subarrays-with-sum-k/1",
+  "art": "https://takeuforward.org/arrays/count-subarray-sum-equals-k/"
+ },
+ "38": {
+  "lc": "https://leetcode.com/problems/pascals-triangle/",
+  "gfg": "https://www.geeksforgeeks.org/problems/pascal-triangle0652/1",
+  "art": "https://takeuforward.org/data-structure/program-to-generate-pascals-triangle/"
+ },
+ "39": {
+  "lc": "https://leetcode.com/problems/majority-element-ii/",
+  "art": "https://takeuforward.org/data-structure/majority-elementsn-3-times-find-the-elements-that-appears-more-than-n-3-times-in-the-array/"
+ },
+ "40": {
+  "lc": "https://leetcode.com/problems/3sum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/3-sum-closest/1",
+  "art": "https://takeuforward.org/data-structure/3-sum-find-triplets-that-add-up-to-a-zero/"
+ },
+ "41": {
+  "lc": "https://leetcode.com/problems/4sum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/find-all-four-sum-numbers1732/1",
+  "art": "https://takeuforward.org/data-structure/4-sum-find-quads-that-add-up-to-a-target-value/"
+ },
+ "42": {
+  "gfg": "https://www.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1",
+  "art": "https://takeuforward.org/data-structure/length-of-the-longest-subarray-with-zero-sum/"
+ },
+ "43": {
+  "art": "https://takeuforward.org/data-structure/count-the-number-of-subarrays-with-given-xor-k/"
+ },
+ "44": {
+  "lc": "https://leetcode.com/problems/merge-intervals/",
+  "gfg": "https://www.geeksforgeeks.org/problems/overlapping-intervals--170633/1",
+  "art": "https://takeuforward.org/data-structure/merge-overlapping-sub-intervals/"
+ },
+ "45": {
+  "lc": "https://leetcode.com/problems/merge-sorted-array/",
+  "gfg": "https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/merge-two-sorted-arrays-without-extra-space/"
+ },
+ "46": {
+  "gfg": "https://www.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
+  "art": "https://takeuforward.org/data-structure/find-the-repeating-and-missing-numbers/"
+ },
+ "47": {
+  "gfg": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/count-inversions-in-an-array/"
+ },
+ "48": {
+  "lc": "https://leetcode.com/problems/reverse-pairs/",
+  "gfg": "https://www.geeksforgeeks.org/problems/pairwise-swap-elements-of-a-linked-list-by-swapping-data/1",
+  "art": "https://takeuforward.org/data-structure/count-reverse-pairs/"
+ },
+ "49": {
+  "lc": "https://leetcode.com/problems/maximum-product-subarray/",
+  "gfg": "https://www.geeksforgeeks.org/problems/maximum-product-subarray3604/0",
+  "art": "https://takeuforward.org/data-structure/maximum-product-subarray-in-an-array/"
+ },
+ "50": {
+  "lc": "https://leetcode.com/problems/binary-search/",
+  "gfg": "https://www.geeksforgeeks.org/problems/binary-search-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/binary-search-explained/"
+ },
+ "51": {
+  "gfg": "https://www.geeksforgeeks.org/problems/floor-in-a-sorted-array-1587115620/1",
+  "art": "https://takeuforward.org/arrays/implement-lower-bound-bs-2/"
+ },
+ "52": {
+  "art": "https://takeuforward.org/arrays/implement-upper-bound"
+ },
+ "53": {
+  "lc": "https://leetcode.com/problems/search-insert-position/",
+  "gfg": "https://www.geeksforgeeks.org/problems/search-insert-position-of-k-in-a-sorted-array/1",
+  "art": "https://takeuforward.org/arrays/search-insert-position"
+ },
+ "54": {
+  "gfg": "https://www.geeksforgeeks.org/problems/ceil-the-floor2802/1",
+  "art": "https://takeuforward.org/arrays/floor-and-ceil-in-sorted-array"
+ },
+ "55": {
+  "lc": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+  "gfg": "https://www.geeksforgeeks.org/problems/first-and-last-occurrences-of-x3116/1",
+  "art": "https://takeuforward.org/data-structure/last-occurrence-in-a-sorted-array"
+ },
+ "56": {
+  "gfg": "https://www.geeksforgeeks.org/problems/number-of-occurrence2259/1",
+  "art": "https://takeuforward.org/data-structure/count-occurrences-in-sorted-array"
+ },
+ "57": {
+  "lc": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+  "gfg": "https://www.geeksforgeeks.org/problems/search-in-a-rotated-array4618/1",
+  "art": "https://takeuforward.org/data-structure/search-element-in-a-rotated-sorted-array"
+ },
+ "58": {
+  "lc": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+  "gfg": "https://www.geeksforgeeks.org/problems/search-in-rotated-array-2/1",
+  "art": "https://takeuforward.org/arrays/search-element-in-rotated-sorted-array-ii"
+ },
+ "59": {
+  "lc": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+  "gfg": "https://www.geeksforgeeks.org/problems/minimum-element-in-a-sorted-and-rotated-array3611/1",
+  "art": "https://takeuforward.org/data-structure/minimum-in-rotated-sorted-array"
+ },
+ "60": {
+  "gfg": "https://www.geeksforgeeks.org/problems/rotation4723/1",
+  "art": "https://takeuforward.org/arrays/find-out-how-many-times-the-array-has-been-rotated"
+ },
+ "61": {
+  "lc": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+  "gfg": "https://www.geeksforgeeks.org/problems/find-the-element-that-appears-once-in-sorted-array0624/1",
+  "art": "https://takeuforward.org/data-structure/search-single-element-in-a-sorted-array"
+ },
+ "62": {
+  "lc": "https://leetcode.com/problems/find-peak-element/",
+  "gfg": "https://www.geeksforgeeks.org/problems/peak-element/1",
+  "art": "https://takeuforward.org/data-structure/peak-element-in-array"
+ },
+ "63": {
+  "gfg": "https://www.geeksforgeeks.org/problems/square-root/0",
+  "art": "https://takeuforward.org/binary-search/finding-sqrt-of-a-number-using-binary-search"
+ },
+ "64": {
+  "gfg": "https://www.geeksforgeeks.org/problems/find-nth-root-of-m5843/1",
+  "art": "https://takeuforward.org/data-structure/nth-root-of-a-number-using-binary-search"
+ },
+ "65": {
+  "lc": "https://leetcode.com/problems/koko-eating-bananas/",
+  "gfg": "https://www.geeksforgeeks.org/problems/koko-eating-bananas/1",
+  "art": "https://takeuforward.org/binary-search/koko-eating-bananas"
+ },
+ "66": {
+  "lc": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+  "gfg": "https://www.geeksforgeeks.org/problems/minimum-days-to-make-m-bouquets/1",
+  "art": "https://takeuforward.org/arrays/minimum-days-to-make-m-bouquets"
+ },
+ "67": {
+  "lc": "https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/",
+  "gfg": "https://www.geeksforgeeks.org/problems/smallest-divisor/1",
+  "art": "https://takeuforward.org/arrays/find-the-smallest-divisor-given-a-threshold"
+ },
+ "68": {
+  "lc": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+  "gfg": "https://www.geeksforgeeks.org/problems/capacity-to-ship-packages-within-d-days/1",
+  "art": "https://takeuforward.org/arrays/capacity-to-ship-packages-within-d-days"
+ },
+ "69": {
+  "lc": "https://leetcode.com/problems/kth-missing-positive-number/",
+  "gfg": "https://www.geeksforgeeks.org/problems/k-th-missing-element3635/1",
+  "art": "https://takeuforward.org/arrays/kth-missing-positive-number"
+ },
+ "70": {
+  "gfg": "https://www.geeksforgeeks.org/problems/aggressive-cows/1",
+  "art": "https://takeuforward.org/data-structure/aggressive-cows-detailed-solution"
+ },
+ "71": {
+  "gfg": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1",
+  "art": "https://takeuforward.org/data-structure/allocate-minimum-number-of-pages"
+ },
+ "72": {
+  "lc": "https://leetcode.com/problems/split-array-largest-sum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/largest-sum-subarray-of-size-at-least-k3121/1",
+  "art": "https://takeuforward.org/arrays/split-array-largest-sum"
+ },
+ "73": {
+  "art": "https://takeuforward.org/arrays/painters-partition-problem/"
+ },
+ "74": {
+  "lc": "https://leetcode.com/problems/minimize-max-distance-to-gas-station/",
+  "gfg": "https://www.geeksforgeeks.org/problems/minimize-max-distance-to-gas-station/1",
+  "art": "https://takeuforward.org/arrays/minimise-maximum-distance-between-gas-stations"
+ },
+ "75": {
+  "lc": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+  "gfg": "https://www.geeksforgeeks.org/problems/median-of-2-sorted-arrays-of-different-sizes/1",
+  "art": "https://takeuforward.org/data-structure/median-of-two-sorted-arrays-of-different-sizes"
+ },
+ "76": {
+  "gfg": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1",
+  "art": "https://takeuforward.org/data-structure/k-th-element-of-two-sorted-arrays/"
+ },
+ "77": {
+  "gfg": "https://www.geeksforgeeks.org/problems/row-with-max-1s0023/1",
+  "art": "https://takeuforward.org/arrays/find-the-row-with-maximum-number-of-1s/"
+ },
+ "78": {
+  "lc": "https://leetcode.com/problems/search-a-2d-matrix/",
+  "gfg": "https://www.geeksforgeeks.org/problems/search-in-a-matrix17201720/1",
+  "art": "https://takeuforward.org/data-structure/search-in-a-sorted-2d-matrix/"
+ },
+ "79": {
+  "lc": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+  "art": "https://takeuforward.org/arrays/search-in-a-row-and-column-wise-sorted-matrix/"
+ },
+ "80": {
+  "lc": "https://leetcode.com/problems/find-a-peak-element-ii/",
+  "art": "https://takeuforward.org/data-structure/find-peak-element-2d-matrix"
+ },
+ "81": {
+  "gfg": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1",
+  "art": "https://takeuforward.org/data-structure/median-of-row-wise-sorted-matrix/"
+ },
+ "82": {
+  "lc": "https://leetcode.com/problems/remove-outermost-parentheses/",
+  "gfg": "https://www.geeksforgeeks.org/problems/outermost-parentheses/1",
+  "art": "https://takeuforward.org/data-structure/remove-outermost-parentheses"
+ },
+ "83": {
+  "lc": "https://leetcode.com/problems/reverse-words-in-a-string/",
+  "gfg": "https://www.geeksforgeeks.org/problems/reverse-words-in-a-given-string5459/1",
+  "art": "https://takeuforward.org/data-structure/reverse-words-in-a-string"
+ },
+ "84": {
+  "lc": "https://leetcode.com/problems/largest-odd-number-in-string/",
+  "gfg": "https://www.geeksforgeeks.org/problems/largest-odd-number-in-string/1",
+  "art": "https://takeuforward.org/data-structure/largest-odd-number-in-a-string"
+ },
+ "85": {
+  "lc": "https://leetcode.com/problems/longest-common-prefix/",
+  "gfg": "https://www.geeksforgeeks.org/problems/longest-common-prefix-in-an-array5129/1",
+  "art": "https://takeuforward.org/data-structure/longest-common-prefix"
+ },
+ "86": {
+  "lc": "https://leetcode.com/problems/isomorphic-strings/",
+  "gfg": "https://www.geeksforgeeks.org/problems/isomorphic-strings-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/isomorphic-string"
+ },
+ "87": {
+  "lc": "https://leetcode.com/problems/rotate-string/",
+  "gfg": "https://www.geeksforgeeks.org/problems/check-if-strings-are-rotations-of-each-other-or-not-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/check-if-one-string-is-rotation-of-another"
+ },
+ "88": {
+  "lc": "https://leetcode.com/problems/valid-anagram/",
+  "gfg": "https://www.geeksforgeeks.org/problems/anagram-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/check-if-two-strings-are-anagrams-of-each-other"
+ },
+ "89": {
+  "lc": "https://leetcode.com/problems/sort-characters-by-frequency/",
+  "gfg": "https://www.geeksforgeeks.org/problems/sorting-elements-of-an-array-by-frequency/0"
+ },
+ "90": {
+  "lc": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
+  "gfg": "https://www.geeksforgeeks.org/problems/maximum-nesting-depth-of-the-parentheses/1",
+  "art": "https://takeuforward.org/data-structure/maximum-nesting-depth-of-parenthesis"
+ },
+ "91": {
+  "lc": "https://leetcode.com/problems/roman-to-integer/",
+  "gfg": "https://www.geeksforgeeks.org/problems/roman-number-to-integer3201/1",
+  "art": "https://takeuforward.org/data-structure/roman-numerals-to-integer"
+ },
+ "92": {
+  "lc": "https://leetcode.com/problems/string-to-integer-atoi/",
+  "gfg": "https://www.geeksforgeeks.org/problems/implement-atoi/1",
+  "art": "https://takeuforward.org/data-structure/implement-atoi"
+ },
+ "93": {
+  "gfg": "https://www.geeksforgeeks.org/problems/count-number-of-substrings4528/1",
+  "art": "https://takeuforward.org/data-structure/count-number-of-substrings"
+ },
+ "94": {
+  "lc": "https://leetcode.com/problems/longest-palindromic-substring/",
+  "gfg": "https://www.geeksforgeeks.org/problems/longest-palindrome-in-a-string3411/1",
+  "art": "https://takeuforward.org/data-structure/longest-palindromic-substring"
+ },
+ "95": {
+  "lc": "https://leetcode.com/problems/sum-of-beauty-of-all-substrings/",
+  "gfg": "https://www.geeksforgeeks.org/problems/sum-of-beauty-of-all-substrings-1662962118/1%5C",
+  "art": "https://takeuforward.org/data-structure/sum-of-beauty-of-all-substring"
+ },
+ "96": {
+  "lc": "https://leetcode.com/problems/reverse-words-in-a-string/",
+  "gfg": "https://www.geeksforgeeks.org/problems/reverse-words-in-a-given-string5459/1",
+  "art": "https://takeuforward.org/data-structure/reverse-every-word-in-a-string"
+ },
+ "97": {
+  "gfg": "https://www.geeksforgeeks.org/problems/introduction-to-linked-list/1",
+  "art": "https://takeuforward.org/linked-list/linked-list-introduction"
+ },
+ "98": {
+  "gfg": "https://www.geeksforgeeks.org/problems/linked-list-insertion-1587115620/0",
+  "art": "https://takeuforward.org/linked-list/insert-at-the-head-of-a-linked-list"
+ },
+ "99": {
+  "lc": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/delete-a-node-in-single-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/delete-last-node-of-linked-list"
+ },
+ "100": {
+  "gfg": "https://www.geeksforgeeks.org/problems/count-nodes-of-linked-list/0",
+  "art": "https://takeuforward.org/linked-list/find-the-length-of-a-linked-list"
+ },
+ "101": {
+  "gfg": "https://www.geeksforgeeks.org/problems/search-in-linked-list-1664434326/1",
+  "art": "https://takeuforward.org/linked-list/search-an-element-in-a-linked-list"
+ },
+ "102": {
+  "gfg": "https://www.geeksforgeeks.org/problems/introduction-to-doubly-linked-list/1",
+  "art": "https://takeuforward.org/linked-list/introduction-to-doubly-linked-list"
+ },
+ "103": {
+  "gfg": "https://www.geeksforgeeks.org/problems/insert-a-node-in-doubly-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/insert-at-end-of-doubly-linked-list"
+ },
+ "104": {
+  "gfg": "https://www.geeksforgeeks.org/problems/delete-node-in-doubly-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/delete-last-node-of-a-doubly-linked-list"
+ },
+ "105": {
+  "gfg": "https://www.geeksforgeeks.org/problems/reverse-a-doubly-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/reverse-a-doubly-linked-list"
+ },
+ "106": {
+  "lc": "https://leetcode.com/problems/middle-of-the-linked-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/finding-middle-element-in-a-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/find-middle-element-in-a-linked-list"
+ },
+ "107": {
+  "lc": "https://leetcode.com/problems/reverse-linked-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/reverse-a-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/reverse-a-linked-list"
+ },
+ "109": {
+  "lc": "https://leetcode.com/problems/linked-list-cycle/",
+  "gfg": "https://www.geeksforgeeks.org/problems/detect-loop-in-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/detect-a-cycle-in-a-linked-list"
+ },
+ "110": {
+  "lc": "https://leetcode.com/problems/linked-list-cycle-ii/",
+  "art": "https://takeuforward.org/data-structure/starting-point-of-loop-in-a-linked-list"
+ },
+ "111": {
+  "gfg": "https://www.geeksforgeeks.org/problems/find-length-of-loop/1",
+  "art": "https://takeuforward.org/linked-list/length-of-loop-in-linked-list"
+ },
+ "112": {
+  "lc": "https://leetcode.com/problems/palindrome-linked-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/check-if-linked-list-is-pallindrome/1",
+  "art": "https://takeuforward.org/data-structure/check-if-given-linked-list-is-plaindrome"
+ },
+ "113": {
+  "lc": "https://leetcode.com/problems/odd-even-linked-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/segregate-even-and-odd-nodes-in-a-linked-list5035/1",
+  "art": "https://takeuforward.org/data-structure/segregate-even-and-odd-nodes-in-linkedlist"
+ },
+ "114": {
+  "lc": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/nth-node-from-end-of-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/remove-n-th-node-from-the-end-of-a-linked-list"
+ },
+ "115": {
+  "lc": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/delete-middle-of-linked-list/1",
+  "art": "https://takeuforward.org/linked-list/delete-the-middle-node-of-the-linked-list"
+ },
+ "116": {
+  "lc": "https://leetcode.com/problems/sort-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/linked-list-that-is-sorted-alternatingly/1",
+  "art": "https://takeuforward.org/linked-list/sort-a-linked-list"
+ },
+ "117": {
+  "gfg": "https://www.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1",
+  "art": "https://takeuforward.org/data-structure/sort-a-linked-list-of-0s-1s-and-2s-by-changing-links"
+ },
+ "118": {
+  "lc": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+  "gfg": "https://www.geeksforgeeks.org/problems/intersection-of-two-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/find-intersection-of-two-linked-lists/"
+ },
+ "119": {
+  "gfg": "https://www.geeksforgeeks.org/problems/add-1-to-a-number-represented-as-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/add-1-to-a-number-represented-by-ll"
+ },
+ "120": {
+  "lc": "https://leetcode.com/problems/add-two-numbers/",
+  "gfg": "https://www.geeksforgeeks.org/problems/add-two-numbers-represented-by-linked-lists/1",
+  "art": "https://takeuforward.org/data-structure/add-two-numbers-represented-as-linked-lists"
+ },
+ "121": {
+  "gfg": "https://www.geeksforgeeks.org/problems/delete-all-occurrences-of-a-given-key-in-a-doubly-linked-list/1"
+ },
+ "122": {
+  "gfg": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1"
+ },
+ "123": {
+  "gfg": "https://www.geeksforgeeks.org/problems/remove-duplicates-from-a-sorted-doubly-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/remove-duplicates-from-sorted-dll"
+ },
+ "124": {
+  "lc": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+  "art": "https://takeuforward.org/data-structure/reverse-linked-list-in-groups-of-size-k"
+ },
+ "125": {
+  "lc": "https://leetcode.com/problems/rotate-list/",
+  "gfg": "https://www.geeksforgeeks.org/problems/rotate-a-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/rotate-a-linked-list"
+ },
+ "126": {
+  "gfg": "https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/flattening-a-linked-list"
+ },
+ "127": {
+  "lc": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+  "gfg": "https://www.geeksforgeeks.org/problems/clone-a-linked-list-with-next-and-random-pointer/1",
+  "art": "https://takeuforward.org/data-structure/clone-linked-list-with-random-and-next-pointer"
+ },
+ "128": {
+  "lc": "https://leetcode.com/problems/string-to-integer-atoi/",
+  "gfg": "https://www.geeksforgeeks.org/problems/implement-atoi/1",
+  "art": "https://takeuforward.org/data-structure/recursive-implementation-of-atoi"
+ },
+ "129": {
+  "lc": "https://leetcode.com/problems/powx-n/",
+  "gfg": "https://www.geeksforgeeks.org/problems/power-of-numbers-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n/"
+ },
+ "130": {
+  "lc": "https://leetcode.com/problems/count-good-numbers/",
+  "art": "https://takeuforward.org/data-structure/count-good-numbers"
+ },
+ "131": {
+  "gfg": "https://www.geeksforgeeks.org/problems/sort-a-stack/1",
+  "art": "https://takeuforward.org/data-structure/sort-a-stack"
+ },
+ "132": {
+  "gfg": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1",
+  "art": "https://takeuforward.org/data-structure/reverse-a-stack-using-recursion"
+ },
+ "133": {
+  "lc": "https://leetcode.com/problems/generate-binary-strings-without-adjacent-zeros/",
+  "gfg": "https://www.geeksforgeeks.org/problems/generate-all-binary-strings/1",
+  "art": "https://takeuforward.org/data-structure/generate-all-binary-strings"
+ },
+ "134": {
+  "lc": "https://leetcode.com/problems/generate-parentheses/",
+  "gfg": "https://www.geeksforgeeks.org/problems/generate-all-possible-parentheses/1",
+  "art": "https://takeuforward.org/data-structure/generate-parenthesis"
+ },
+ "135": {
+  "lc": "https://leetcode.com/problems/subsets/",
+  "gfg": "https://www.geeksforgeeks.org/problems/power-set4302/1",
+  "art": "https://takeuforward.org/data-structure/power-set-print-all-the-possible-subsequences-of-the-string"
+ },
+ "136": {
+  "art": "https://takeuforward.org/data-structure/learn-all-patterns-of-subsequences-theory"
+ },
+ "137": {
+  "gfg": "https://www.geeksforgeeks.org/problems/perfect-sum-problem5633/1",
+  "art": "https://takeuforward.org/data-structure/count-all-subsequences-with-sum-k"
+ },
+ "138": {
+  "art": "https://takeuforward.org/data-structure/check-if-there-exists-a-subsequence-with-sum-k"
+ },
+ "139": {
+  "lc": "https://leetcode.com/problems/combination-sum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/combination-sum-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/combination-sum-1"
+ },
+ "140": {
+  "lc": "https://leetcode.com/problems/combination-sum-ii/",
+  "gfg": "https://www.geeksforgeeks.org/problems/combination-sum-ii/1",
+  "art": "https://takeuforward.org/data-structure/combination-sum-ii-find-all-unique-combinations"
+ },
+ "141": {
+  "gfg": "https://www.geeksforgeeks.org/problems/subset-sums2234/1",
+  "art": "https://takeuforward.org/data-structure/subset-sum-sum-of-all-subsets"
+ },
+ "142": {
+  "lc": "https://leetcode.com/problems/subsets-ii/",
+  "gfg": "https://www.geeksforgeeks.org/problems/subset-sum-ii/1",
+  "art": "https://takeuforward.org/data-structure/subset-ii-print-all-the-unique-subsets"
+ },
+ "143": {
+  "lc": "https://leetcode.com/problems/combination-sum-iii/",
+  "art": "https://takeuforward.org/data-structure/combination-sum-iii"
+ },
+ "144": {
+  "lc": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+  "gfg": "https://www.geeksforgeeks.org/problems/possible-words-from-phone-digits-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/letter-combinations-of-a-phone-number"
+ },
+ "145": {
+  "lc": "https://leetcode.com/problems/palindrome-partitioning/",
+  "gfg": "https://www.geeksforgeeks.org/problems/palindromic-patitioning4845/1",
+  "art": "https://takeuforward.org/data-structure/palindrome-partitioning"
+ },
+ "146": {
+  "lc": "https://leetcode.com/problems/word-search/",
+  "gfg": "https://www.geeksforgeeks.org/problems/word-search/1",
+  "art": "https://takeuforward.org/data-structure/word-search-leetcode"
+ },
+ "147": {
+  "lc": "https://leetcode.com/problems/n-queens/",
+  "gfg": "https://www.geeksforgeeks.org/problems/n-queen-problem0315/1",
+  "art": "https://takeuforward.org/data-structure/n-queen-problem-return-all-distinct-solutions-to-the-n-queens-puzzle/"
+ },
+ "148": {
+  "gfg": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+  "art": "https://takeuforward.org/data-structure/rat-in-a-maze"
+ },
+ "153": {
+  "art": "https://takeuforward.org/data-structure/introduction-to-bit-manipulation-theory"
+ },
+ "154": {
+  "gfg": "https://www.geeksforgeeks.org/problems/check-whether-k-th-bit-is-set-or-not-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/check-if-the-i-th-bit-is-set-or-not"
+ },
+ "155": {
+  "gfg": "https://www.geeksforgeeks.org/problems/odd-or-even3618/1",
+  "art": "https://takeuforward.org/data-structure/check-if-a-number-is-odd-or-not"
+ },
+ "156": {
+  "lc": "https://leetcode.com/problems/power-of-two/",
+  "gfg": "https://www.geeksforgeeks.org/problems/power-of-2-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/check-if-a-number-is-power-of-2-or-not"
+ },
+ "157": {
+  "gfg": "https://www.geeksforgeeks.org/problems/count-total-set-bits-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/count-the-number-of-set-bits"
+ },
+ "158": {
+  "gfg": "https://www.geeksforgeeks.org/problems/set-the-rightmost-unset-bit4436/1",
+  "art": "https://takeuforward.org/data-structure/set-the-rightmost-bit"
+ },
+ "159": {
+  "gfg": "https://www.geeksforgeeks.org/problems/swap-two-numbers3844/1",
+  "art": "https://takeuforward.org/data-structure/swap-two-numbers"
+ },
+ "160": {
+  "lc": "https://leetcode.com/problems/divide-two-integers/",
+  "gfg": "https://www.geeksforgeeks.org/problems/division-without-using-multiplication-division-and-mod-operator/0",
+  "art": "https://takeuforward.org/data-structure/divide-two-integers-without-using-multiplication-division-and-mod-operator"
+ },
+ "161": {
+  "lc": "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/",
+  "gfg": "https://www.geeksforgeeks.org/problems/bit-difference-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/count-number-of-bits-to-be-flipped-to-convert-a-to-b"
+ },
+ "162": {
+  "lc": "https://leetcode.com/problems/single-number/",
+  "gfg": "https://www.geeksforgeeks.org/problems/find-the-odd-occurence4820/1",
+  "art": "https://takeuforward.org/data-structure/find-the-number-that-appears-odd-number-of-times"
+ },
+ "163": {
+  "lc": "https://leetcode.com/problems/subsets/",
+  "gfg": "https://www.geeksforgeeks.org/problems/power-set4302/1",
+  "art": "https://takeuforward.org/bit-manipulation/power-set-bit-manipulation"
+ },
+ "164": {
+  "gfg": "https://www.geeksforgeeks.org/problems/find-xor-of-numbers-from-l-to-r/1",
+  "art": "https://takeuforward.org/data-structure/find-xor-of-numbers-from-l-to-r"
+ },
+ "165": {
+  "gfg": "https://www.geeksforgeeks.org/problems/two-numbers-with-odd-occurrences5846/1",
+  "art": "https://takeuforward.org/data-structure/find-the-two-numbers-appearing-odd-number-of-times"
+ },
+ "166": {
+  "gfg": "https://www.geeksforgeeks.org/problems/prime-factors5052/1",
+  "art": "https://takeuforward.org/data-structure/Print-Prime-Factors-of-a-Number"
+ },
+ "167": {
+  "gfg": "https://www.geeksforgeeks.org/problems/prime-factors5052/1",
+  "art": "https://takeuforward.org/data-structure/print-all-divisors-of-a-given-number"
+ },
+ "168": {
+  "lc": "https://leetcode.com/problems/count-primes/",
+  "gfg": "https://www.geeksforgeeks.org/problems/sieve-of-eratosthenes5242/1",
+  "art": "https://takeuforward.org/data-structure/sieve-of-eratosthenes"
+ },
+ "169": {
+  "gfg": "https://www.geeksforgeeks.org/problems/prime-factorization-using-sieve/1"
+ },
+ "170": {
+  "lc": "https://leetcode.com/problems/powx-n/",
+  "gfg": "https://www.geeksforgeeks.org/problems/power-of-numbers-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n"
+ },
+ "171": {
+  "gfg": "https://www.geeksforgeeks.org/problems/implement-stack-using-array/1",
+  "art": "https://takeuforward.org/data-structure/implement-stack-using-array"
+ },
+ "172": {
+  "gfg": "https://www.geeksforgeeks.org/problems/implement-queue-using-array/1",
+  "art": "https://takeuforward.org/data-structure/implement-queue-using-array"
+ },
+ "173": {
+  "lc": "https://leetcode.com/problems/implement-stack-using-queues/",
+  "gfg": "https://www.geeksforgeeks.org/problems/stack-using-two-queues/1",
+  "art": "https://takeuforward.org/data-structure/implement-stack-using-single-queue"
+ },
+ "174": {
+  "lc": "https://leetcode.com/problems/implement-queue-using-stacks/",
+  "gfg": "https://www.geeksforgeeks.org/problems/queue-using-stack/1",
+  "art": "https://takeuforward.org/data-structure/implement-queue-using-stack"
+ },
+ "175": {
+  "gfg": "https://www.geeksforgeeks.org/problems/implement-stack-using-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/implement-stack-using-linked-list"
+ },
+ "176": {
+  "gfg": "https://www.geeksforgeeks.org/problems/implement-queue-using-linked-list/1",
+  "art": "https://takeuforward.org/data-structure/implement-queue-using-linked-list"
+ },
+ "177": {
+  "lc": "https://leetcode.com/problems/valid-parentheses/",
+  "gfg": "https://www.geeksforgeeks.org/problems/parenthesis-checker2744/1",
+  "art": "https://takeuforward.org/data-structure/check-for-balanced-parentheses"
+ },
+ "178": {
+  "lc": "https://leetcode.com/problems/min-stack/",
+  "gfg": "https://www.geeksforgeeks.org/problems/get-minimum-element-from-stack/1",
+  "art": "https://takeuforward.org/data-structure/implement-min-stack-o2n-and-on-space-complexity"
+ },
+ "179": {
+  "gfg": "https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/infix-to-postfix"
+ },
+ "185": {
+  "lc": "https://leetcode.com/problems/next-greater-element-i/",
+  "gfg": "https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/next-greater-element-using-stack"
+ },
+ "186": {
+  "lc": "https://leetcode.com/problems/next-greater-element-ii/",
+  "art": "https://takeuforward.org/data-structure/next-greater-element-2"
+ },
+ "187": {
+  "gfg": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1",
+  "art": "https://takeuforward.org/data-structure/next-smaller-element"
+ },
+ "188": {
+  "gfg": "https://www.geeksforgeeks.org/problems/number-of-nges-to-the-right/1"
+ },
+ "189": {
+  "lc": "https://leetcode.com/problems/trapping-rain-water/",
+  "gfg": "https://www.geeksforgeeks.org/problems/trapping-rain-water-1587115621/1",
+  "art": "https://takeuforward.org/data-structure/trapping-rainwater"
+ },
+ "190": {
+  "lc": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+  "gfg": "https://www.geeksforgeeks.org/problems/sum-of-subarray-minimum/1",
+  "art": "https://takeuforward.org/data-structure/sum-of-subarray-minimums"
+ },
+ "191": {
+  "lc": "https://leetcode.com/problems/asteroid-collision/",
+  "gfg": "https://www.geeksforgeeks.org/problems/asteroid-collision/1",
+  "art": "https://takeuforward.org/data-structure/asteroid-collision"
+ },
+ "192": {
+  "lc": "https://leetcode.com/problems/sum-of-subarray-ranges/",
+  "gfg": "https://www.geeksforgeeks.org/problems/sum-of-subarray-ranges/1",
+  "art": "https://takeuforward.org/data-structure/sum-of-subarray-ranges"
+ },
+ "193": {
+  "lc": "https://leetcode.com/problems/remove-k-digits/",
+  "gfg": "https://www.geeksforgeeks.org/problems/remove-k-digits/1",
+  "art": "https://takeuforward.org/data-structure/remove-k-digits"
+ },
+ "194": {
+  "lc": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+  "gfg": "https://www.geeksforgeeks.org/problems/maximum-rectangular-area-in-a-histogram-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/area-of-largest-rectangle-in-histogram"
+ },
+ "195": {
+  "lc": "https://leetcode.com/problems/maximal-rectangle/",
+  "gfg": "https://www.geeksforgeeks.org/problems/max-rectangle/1",
+  "art": "https://takeuforward.org/data-structure/maximum-rectangle-area-with-all-1s-dp-on-rectangles-dp-55"
+ },
+ "196": {
+  "lc": "https://leetcode.com/problems/sliding-window-maximum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/maximum-of-all-subarrays-of-size-k3101/1",
+  "art": "https://takeuforward.org/data-structure/sliding-window-maximum"
+ },
+ "197": {
+  "lc": "https://leetcode.com/problems/online-stock-span/",
+  "gfg": "https://www.geeksforgeeks.org/problems/stock-span-problem-1587115621/1",
+  "art": "https://takeuforward.org/data-structure/stock-span-problem"
+ },
+ "198": {
+  "lc": "https://leetcode.com/problems/find-the-celebrity/",
+  "gfg": "https://www.geeksforgeeks.org/problems/the-celebrity-problem/1",
+  "art": "https://takeuforward.org/data-structure/celebrity-problem"
+ },
+ "199": {
+  "lc": "https://leetcode.com/problems/lru-cache/",
+  "gfg": "https://www.geeksforgeeks.org/problems/lru-cache/1",
+  "art": "https://takeuforward.org/data-structure/program-for-least-recently-used-lru-page-replacement-algorithm"
+ },
+ "201": {
+  "lc": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "gfg": "https://www.geeksforgeeks.org/problems/length-of-the-longest-substring3036/1",
+  "art": "https://takeuforward.org/data-structure/length-of-longest-substring-without-any-repeating-character"
+ },
+ "202": {
+  "lc": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+  "gfg": "https://www.geeksforgeeks.org/problems/longest-consecutive-1s-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/max-consecutive-ones-iii"
+ },
+ "203": {
+  "gfg": "https://www.geeksforgeeks.org/problems/fruit-into-baskets-1663137462/1",
+  "art": "https://takeuforward.org/data-structure/fruit-into-baskets"
+ },
+ "204": {
+  "lc": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+  "gfg": "https://www.geeksforgeeks.org/problems/longest-repeating-character-replacement/1",
+  "art": "https://takeuforward.org/data-structure/longest-repeating-character-replacement"
+ },
+ "205": {
+  "lc": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/binary-subarray-with-sum/1",
+  "art": "https://takeuforward.org/data-structure/binary-subarray-with-sum"
+ },
+ "206": {
+  "lc": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+  "gfg": "https://www.geeksforgeeks.org/problems/count-subarray-with-k-odds/1",
+  "art": "https://takeuforward.org/data-structure/count-number-of-nice-subarrays"
+ },
+ "207": {
+  "lc": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+  "gfg": "https://www.geeksforgeeks.org/problems/count-substring/1",
+  "art": "https://takeuforward.org/data-structure/number-of-substring-containing-all-three-characters"
+ },
+ "208": {
+  "lc": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
+  "gfg": "https://www.geeksforgeeks.org/problems/maximum-point-you-can-obtain-from-cards/1",
+  "art": "https://takeuforward.org/data-structure/maximum-point-you-can-obtain-from-cards"
+ },
+ "209": {
+  "lc": "https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/",
+  "gfg": "https://www.geeksforgeeks.org/problems/longest-k-unique-characters-substring0853/1",
+  "art": "https://takeuforward.org/data-structure/longest-substring-with-at-most-k-distinct-characters"
+ },
+ "210": {
+  "lc": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
+  "gfg": "https://www.geeksforgeeks.org/problems/subarrays-with-k-different-integers/1",
+  "art": "https://takeuforward.org/data-structure/subarray-with-k-different-integers"
+ },
+ "211": {
+  "lc": "https://leetcode.com/problems/minimum-window-substring/",
+  "gfg": "https://www.geeksforgeeks.org/problems/smallest-window-in-a-string-containing-all-the-characters-of-another-string-1587115621/1"
+ },
+ "212": {
+  "lc": "https://leetcode.com/problems/minimum-window-subsequence/",
+  "gfg": "https://www.geeksforgeeks.org/problems/minimum-window-subsequence/1"
+ },
+ "213": {
+  "gfg": "https://www.geeksforgeeks.org/problems/implementation-of-priority-queue-using-binary-heap/1",
+  "art": "https://takeuforward.org/data-structure/introduction-to-priority-queues-using-binary-heaps"
+ },
+ "214": {
+  "gfg": "https://www.geeksforgeeks.org/problems/operations-on-binary-min-heap/1"
+ },
+ "215": {
+  "gfg": "https://www.geeksforgeeks.org/problems/does-array-represent-heap4345/1",
+  "art": "https://takeuforward.org/data-structure/check-if-an-array-represents-a-min-heap"
+ },
+ "216": {
+  "gfg": "https://www.geeksforgeeks.org/problems/convert-min-heap-to-max-heap-1666385109/1"
+ },
+ "217": {
+  "lc": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+  "gfg": "https://www.geeksforgeeks.org/problems/k-largest-elements4206/1",
+  "art": "https://takeuforward.org/data-structure/kth-largest-smallest-element-in-an-array"
+ },
+ "246": {
+  "art": "https://takeuforward.org/binary-tree/introduction-to-trees"
+ },
+ "247": {
+  "art": "https://takeuforward.org/binary-tree/binary-tree-representation-in-c"
+ },
+ "249": {
+  "art": "https://takeuforward.org/data-structure/preorder-inorder-postorder-traversals-in-one-traversal"
+ },
+ "250": {
+  "lc": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+  "gfg": "http://geeksforgeeks.org/problems/preorder-traversal/1",
+  "art": "https://takeuforward.org/data-structure/preorder-traversal-of-binary-tree"
+ },
+ "251": {
+  "lc": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/inorder-traversal/1",
+  "art": "https://takeuforward.org/data-structure/inorder-traversal-of-binary-tree"
+ },
+ "252": {
+  "lc": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/postorder-traversal/1",
+  "art": "https://takeuforward.org/data-structure/iterative-postorder-traversal-of-binary-tree-using-2-stack"
+ },
+ "253": {
+  "lc": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+  "art": "https://takeuforward.org/data-structure/level-order-traversal-of-a-binary-tree"
+ },
+ "254": {
+  "lc": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/preorder-traversal/1",
+  "art": "https://takeuforward.org/data-structure/iterative-preorder-traversal-of-binary-tree"
+ },
+ "255": {
+  "lc": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/inorder-traversal/1",
+  "art": "https://takeuforward.org/data-structure/inorder-traversal-of-binary-tree/"
+ },
+ "259": {
+  "lc": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/height-of-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/maximum-depth-of-a-binary-tree"
+ },
+ "260": {
+  "lc": "https://leetcode.com/problems/balanced-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/check-for-balanced-tree/1",
+  "art": "https://takeuforward.org/data-structure/check-if-the-binary-tree-is-balanced-binary-tree"
+ },
+ "261": {
+  "lc": "https://leetcode.com/problems/diameter-of-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/diameter-of-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/calculate-the-diameter-of-a-binary-tree"
+ },
+ "262": {
+  "lc": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/maximum-path-sum-from-any-node/1",
+  "art": "https://takeuforward.org/data-structure/maximum-sum-path-in-binary-tree"
+ },
+ "263": {
+  "lc": "https://leetcode.com/problems/same-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/determine-if-two-trees-are-identical/1",
+  "art": "https://takeuforward.org/data-structure/check-if-two-trees-are-identical"
+ },
+ "264": {
+  "lc": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/zigzag-tree-traversal/1",
+  "art": "https://takeuforward.org/data-structure/zig-zag-traversal-of-binary-tree"
+ },
+ "265": {
+  "gfg": "https://www.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/boundary-traversal-of-a-binary-tree"
+ },
+ "266": {
+  "lc": "https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/print-a-binary-tree-in-vertical-order/1",
+  "art": "https://takeuforward.org/data-structure/vertical-order-traversal-of-binary-tree"
+ },
+ "267": {
+  "gfg": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/top-view-of-a-binary-tree"
+ },
+ "268": {
+  "gfg": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/bottom-view-of-a-binary-tree"
+ },
+ "269": {
+  "lc": "https://leetcode.com/problems/binary-tree-right-side-view/",
+  "gfg": "https://www.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/right-left-view-of-binary-tree"
+ },
+ "270": {
+  "lc": "https://leetcode.com/problems/symmetric-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/symmetric-tree/1",
+  "art": "https://takeuforward.org/data-structure/check-for-symmetrical-binary-tree"
+ },
+ "271": {
+  "gfg": "https://www.geeksforgeeks.org/problems/root-to-leaf-paths/1",
+  "art": "https://takeuforward.org/data-structure/print-root-to-node-path-in-a-binary-tree"
+ },
+ "272": {
+  "lc": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/lowest-common-ancestor-in-a-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/lowest-common-ancestor-for-two-given-nodes"
+ },
+ "273": {
+  "lc": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/maximum-width-of-tree/1",
+  "art": "https://takeuforward.org/data-structure/maximum-width-of-a-binary-tree"
+ },
+ "274": {
+  "gfg": "https://www.geeksforgeeks.org/problems/children-sum-parent/1",
+  "art": "https://takeuforward.org/data-structure/check-for-children-sum-property-in-a-binary-tree"
+ },
+ "275": {
+  "lc": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/nodes-at-given-distance-in-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/print-all-the-nodes-at-a-distance-of-k-in-a-binary-tree"
+ },
+ "276": {
+  "gfg": "https://www.geeksforgeeks.org/problems/burning-tree/1",
+  "art": "https://takeuforward.org/data-structure/minimum-time-taken-to-burn-the-binary-tree-from-a-node"
+ },
+ "277": {
+  "lc": "https://leetcode.com/problems/count-complete-tree-nodes/",
+  "gfg": "https://www.geeksforgeeks.org/problems/count-number-of-nodes-in-a-binary-tree/1",
+  "art": "https://takeuforward.org/binary-tree/count-number-of-nodes-in-a-binary-tree/"
+ },
+ "278": {
+  "gfg": "https://www.geeksforgeeks.org/problems/unique-binary-tree-requirements/1"
+ },
+ "279": {
+  "lc": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/construct-tree-1/1",
+  "art": "https://takeuforward.org/data-structure/construct-a-binary-tree-from-inorder-and-preorder-traversal"
+ },
+ "280": {
+  "lc": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/tree-from-postorder-and-inorder/1",
+  "art": "https://takeuforward.org/data-structure/construct-binary-tree-from-inorder-and-postorder-traversal"
+ },
+ "281": {
+  "lc": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/serialize-and-deserialize-a-binary-tree/1",
+  "art": "https://takeuforward.org/data-structure/serialize-and-deserialize-a-binary-tree/"
+ },
+ "285": {
+  "gfg": "https://www.geeksforgeeks.org/problems/inorder-traversal-and-bst5855/1?utm_source=youtube&utm_medium=collab_striver_ytdescription&utm_campaign=binary-search-trees",
+  "art": "https://takeuforward.org/binary-search-tree/introduction-to-binary-search-trees"
+ },
+ "286": {
+  "lc": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/search-a-node-in-bst/1",
+  "art": "https://takeuforward.org/data-structure/search-in-a-binary-search-tree-2"
+ },
+ "287": {
+  "gfg": "https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1",
+  "art": "https://takeuforward.org/data-structure/find-minmax-in-a-bst"
+ },
+ "288": {
+  "gfg": "https://www.geeksforgeeks.org/problems/implementing-ceil-in-bst/1"
+ },
+ "289": {
+  "gfg": "https://www.geeksforgeeks.org/problems/closest-neighbor-in-bst/1",
+  "art": "https://takeuforward.org/binary-search-tree/floor-in-a-binary-search-tree/"
+ },
+ "290": {
+  "lc": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/insert-a-node-in-a-bst/1"
+ },
+ "291": {
+  "lc": "https://leetcode.com/problems/delete-node-in-a-bst/",
+  "gfg": "https://www.geeksforgeeks.org/problems/delete-a-node-from-bst/1"
+ },
+ "292": {
+  "lc": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+  "gfg": "https://www.geeksforgeeks.org/problems/find-k-th-smallest-element-in-bst/1",
+  "art": "https://takeuforward.org/data-structure/kth-largest-smallest-element-in-binary-search-tree"
+ },
+ "293": {
+  "lc": "https://leetcode.com/problems/validate-binary-search-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/check-for-bst/1"
+ },
+ "294": {
+  "lc": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/lowest-common-ancestor-in-a-bst/1"
+ },
+ "295": {
+  "lc": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/",
+  "gfg": "https://www.geeksforgeeks.org/problems/preorder-to-postorder4423/1"
+ },
+ "296": {
+  "gfg": "https://www.geeksforgeeks.org/problems/predecessor-and-successor/1",
+  "art": "https://takeuforward.org/data-structure/inorder-successorpredecessor-in-bst"
+ },
+ "297": {
+  "lc": "https://leetcode.com/problems/binary-search-tree-iterator/"
+ },
+ "298": {
+  "gfg": "https://www.geeksforgeeks.org/problems/merge-two-bst-s/1",
+  "art": "https://takeuforward.org/data-structure/bst-iterator"
+ },
+ "299": {
+  "lc": "https://leetcode.com/problems/two-sum-iv-input-is-a-bst/",
+  "gfg": "https://www.geeksforgeeks.org/problems/find-a-pair-with-given-target-in-bst/1",
+  "art": "https://takeuforward.org/data-structure/two-sum-in-bst-check-if-there-exists-a-pair-with-sum-k"
+ },
+ "300": {
+  "lc": "https://leetcode.com/problems/recover-binary-search-tree/",
+  "gfg": "https://www.geeksforgeeks.org/problems/fixed-two-nodes-of-a-bst/1"
+ },
+ "302": {
+  "gfg": "https://www.geeksforgeeks.org/problems/fibonacci-series-up-to-nth-term/1",
+  "art": "https://takeuforward.org/data-structure/dynamic-programming-introduction"
+ },
+ "303": {
+  "lc": "https://leetcode.com/problems/fibonacci-number/",
+  "gfg": "https://www.geeksforgeeks.org/problems/nth-fibonacci-number1335/1",
+  "art": "https://takeuforward.org/data-structure/dynamic-programming-introduction"
+ },
+ "304": {
+  "lc": "https://leetcode.com/problems/climbing-stairs/",
+  "gfg": "https://www.geeksforgeeks.org/problems/count-ways-to-reach-the-nth-stair-1587115620/1",
+  "art": "https://takeuforward.org/data-structure/dynamic-programming-climbing-stairs"
+ },
+ "305": {
+  "gfg": "https://www.geeksforgeeks.org/problems/geek-jump/1",
+  "art": "https://takeuforward.org/data-structure/dynamic-programming-frog-jump-dp-3/"
+ },
+ "306": {
+  "gfg": "https://www.geeksforgeeks.org/problems/minimal-cost/1",
+  "art": "https://takeuforward.org/data-structure/dynamic-programming-frog-jump-with-k-distances-dp-4/"
+ },
+ "307": {
+  "lc": "https://leetcode.com/problems/house-robber/",
+  "gfg": "https://www.geeksforgeeks.org/problems/stickler-theif-1587115621/1",
+  "art": "https://takeuforward.org/data-structure/maximum-sum-of-non-adjacent-elements-dp-5/"
+ },
+ "308": {
+  "lc": "https://leetcode.com/problems/house-robber-ii/",
+  "art": "https://takeuforward.org/data-structure/dynamic-programming-house-robber-dp-6/"
+ },
+ "309": {
+  "gfg": "https://www.geeksforgeeks.org/problems/geeks-training/1",
+  "art": "https://takeuforward.org/data-structure/dynamic-programming-ninjas-training-dp-7/"
+ },
+ "310": {
+  "lc": "https://leetcode.com/problems/unique-paths/",
+  "gfg": "https://www.geeksforgeeks.org/problems/number-of-unique-paths/1",
+  "art": "https://takeuforward.org/data-structure/grid-unique-paths-dp-on-grids-dp8/"
+ },
+ "311": {
+  "lc": "https://leetcode.com/problems/unique-paths-ii/",
+  "gfg": "https://www.geeksforgeeks.org/problems/unique-paths-in-a-grid--170647/1",
+  "art": "https://takeuforward.org/data-structure/grid-unique-paths-2-dp-9/"
+ },
+ "312": {
+  "lc": "https://leetcode.com/problems/minimum-path-sum/",
+  "gfg": "https://www.geeksforgeeks.org/problems/minimum-cost-path3833/1",
+  "art": "https://takeuforward.org/data-structure/minimum-path-sum-in-a-grid-dp-10/"
+ },
+ "313": {
+  "lc": "https://leetcode.com/problems/triangle/"
+ }
+}

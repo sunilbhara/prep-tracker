@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence } from 'framer-motion'
-import { ExternalLink, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AutoSaveText, LinkFields } from '../components/AutoSave'
+import { SiteLinks } from '../components/SiteLinks'
 import { PageHeader } from '../components/Layout'
 import { Panel, PanelHeading, Select } from '../components/Panel'
 import { ConfidenceText, DifficultyText, IntervalLadder, OutcomeText } from '../components/Text'
@@ -373,17 +374,7 @@ function SidePanel({
       </dl>
 
       <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-border px-4 py-3 text-[13px]">
-        {[
-          ['LeetCode', p.leetcode_url],
-          ['GFG', p.gfg_url],
-          ['TUF', p.tuf_url],
-        ]
-          .filter(([, u]) => u)
-          .map(([l, u]) => (
-            <a key={l} href={u!} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline">
-              {l} <ExternalLink size={12} strokeWidth={1.5} />
-            </a>
-          ))}
+        <SiteLinks links={p} size={18} />
         {!p.leetcode_url && !p.gfg_url && !p.tuf_url && <span className="text-muted">No links</span>}
       </div>
 

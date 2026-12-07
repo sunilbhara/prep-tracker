@@ -48,6 +48,11 @@ const C = {
   solved: col('solved on'), conf: col('confidence'), next: col('next revision'),
 }
 
+// The sheet's link cells are =HYPERLINK(url, IMAGE(...)), which a CSV export drops.
+// data/striver-links.json holds those URLs by sheet row, read from the sheet itself.
+const linksPath = join(root, 'data', 'striver-links.json')
+const sheetLinks = existsSync(linksPath) ? JSON.parse(readFileSync(linksPath, 'utf8')) : {}
+
 const problems = []
 const byQ = new Map()
 let topic = ''
@@ -72,9 +77,9 @@ sheet.slice(1).forEach((r, i) => {
     topic: t,
     title,
     difficulty: ['Easy', 'Medium', 'Hard'].includes(diffRaw) ? diffRaw : null,
-    leetcode_url: url(r[C.lc]),
-    gfg_url: url(r[C.gfg]),
-    tuf_url: url(art) ?? TUF,
+    leetcode_url: url(r[C.lc]) ?? sheetLinks[sheetRow]?.lc ?? null,
+    gfg_url: url(r[C.gfg]) ?? sheetLinks[sheetRow]?.gfg ?? null,
+    tuf_url: url(art) ?? sheetLinks[sheetRow]?.art ?? TUF,
     status,
     planned_week: null,
     plan_order: null,
@@ -259,8 +264,8 @@ begin
     note text, is_theory boolean, dup_group text, solved_on date)
   on conflict (user_id, source_key) do update set
     step = excluded.step, topic = excluded.topic, title = excluded.title, difficulty = excluded.difficulty,
-    leetcode_url = excluded.leetcode_url, gfg_url = excluded.gfg_url, tuf_url = excluded.tuf_url,
-    planned_week = excluded.planned_week, plan_order = excluded.plan_order,
+    leetcode_url = coalesce(excluded.leetcode_url, t.leetcode_url), gfg_url = coalesce(excluded.gfg_url, t.gfg_url),
+    tuf_url = excluded.tuf_url,
     pattern = coalesce(t.pattern, excluded.pattern), note = coalesce(t.note, excluded.note),
     is_theory = excluded.is_theory, dup_group = excluded.dup_group;
   get diagnostics n_problems = row_count;
@@ -294,6 +299,10 @@ begin
   select uid, x.source_key, x.due_on, x.due_on, x.title
   from jsonb_to_recordset(data -> 'checkpoints') as x(source_key text, due_on date, title text)
   on conflict (user_id, source_key) do update set title = excluded.title;
+
+  -- New rows get their week from the plan; the engine then puts todo problems in study order.
+  -- Existing rows keep their week, so re-running the seed never undoes a re-plan.
+  perform engine.reorder_plan(uid);
 
   return jsonb_build_object('problems', n_problems, 'revision_state_added', n_rev, 'prep_items', n_prep);
 end

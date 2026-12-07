@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ExternalLink, Flame, Undo2 } from 'lucide-react'
+import { Flame, Undo2 } from 'lucide-react'
+import { SiteLinks } from '../components/SiteLinks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PageHeader } from '../components/Layout'
 import { Bar, Stat } from '../components/Stats'
@@ -423,8 +424,6 @@ function TodayRow({
   const reduce = useReducedMotion()
   const p = row.problem
   const title = p?.title ?? row.prep!.title
-  const link = p?.leetcode_url ?? p?.gfg_url ?? p?.tuf_url ?? null
-  const linkLabel = p?.leetcode_url ? 'LeetCode' : p?.gfg_url ? 'GFG' : 'TUF'
 
   return (
     <motion.div
@@ -457,11 +456,7 @@ function TodayRow({
                 <span>{p.topic}</span>
                 <DifficultyText value={p.difficulty} />
                 {row.kind === 'revise' && <IntervalLadder step={p.interval_step} />}
-                {link && (
-                  <a href={link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:underline" tabIndex={-1}>
-                    {linkLabel} <ExternalLink size={12} strokeWidth={1.5} />
-                  </a>
-                )}
+                <SiteLinks links={p} size={15} tabIndex={-1} />
               </>
             ) : (
               <span className="text-prep">{row.prep!.track}</span>

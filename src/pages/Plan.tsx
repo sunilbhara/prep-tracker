@@ -20,7 +20,7 @@ export const PHASES: Phase[] = [
     dates: '7 Dec to 10 Jan',
     goal: 'Finish the A2Z backlog through DP, and get the job-search machinery ready.',
     study: [
-      'A2Z: arrays, recursion, stack/queue, heaps, greedy, then DP (W3 to W5)',
+      'A2Z in sheet order, one topic at a time: DP (W1 to W3), then graphs (W3 to W5)',
       'CS: OOP and SOLID in C#, DBMS and SQL, OS, networks, .NET async',
       'Weekly contest every Sunday, from W1',
     ],
@@ -29,7 +29,7 @@ export const PHASES: Phase[] = [
       'W2: master resume reviewed; job scan starts (Practice and Target companies only)',
       'From W2: 8 to 12 applications a week, mostly Practice tier, to get interview practice early',
     ],
-    exit: '3 Jan checkpoint: Heaps, Greedy and the backlog done',
+    exit: '27 Dec: DP done. 10 Jan: Graphs done',
   },
   {
     name: 'Depth',
@@ -37,7 +37,7 @@ export const PHASES: Phase[] = [
     dates: '11 Jan to 7 Feb',
     goal: 'Graphs, tries and strings done; LLD practice; the first real interview loops.',
     study: [
-      'A2Z: graphs (W6, W7), tries and string algorithms (W8), then revision passes',
+      'A2Z: tries, heaps and greedy (W6, W7), then the remaining problems (W7, W8), then revision passes',
       'LLD: patterns, then Parking Lot, Tic-Tac-Toe, Splitwise, BookMyShow, Elevator',
       'HLD fundamentals from W9',
     ],
@@ -46,7 +46,7 @@ export const PHASES: Phase[] = [
       'W8 (from 25 Jan): referral asks for Dream companies, 5 a week',
       'Every interview gets a short debrief in Applications notes',
     ],
-    exit: '24 Jan: DP and Graphs done. 31 Jan: A2Z 100%',
+    exit: '24 Jan: Tries, Heaps and Greedy done. 31 Jan: A2Z 100%',
   },
   {
     name: 'Interview mode',

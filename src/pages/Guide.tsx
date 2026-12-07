@@ -50,11 +50,11 @@ export function Guide() {
                 ],
                 [
                   'Open Today',
-                  'Start with Revise: the oldest revisions are listed first. On a comeback day, the first one is marked easy win; do it first to get moving.',
+                  'Start with Revise: the oldest revisions are listed first. A day has at most 3 Hard problems and at most 2 Hard revisions; other Hard revisions wait for the next days. On a comeback day, the first one is marked easy win; do it first to get moving.',
                 ],
                 [
                   'Solve the new problems in order',
-                  'Open the LeetCode or TUF link and solve. Then press Clean, Struggled or Failed (keys 1, 2, 3). The row leaves the list and the next one is focused.',
+                  'New problems follow the A2Z sheet order, one topic at a time: DP, Graphs, Tries, Heaps, Greedy, then the rest. Open the LeetCode, GFG or TUF icon and solve. Then press Clean, Struggled or Failed (keys 1, 2, 3). The row leaves the list and the next one is focused.',
                 ],
                 ['Tonight', 'Read or practise the prep item (CS, LLD, HLD, behavioral) and press Done (Enter).'],
                 [
@@ -143,8 +143,9 @@ export function Guide() {
             <Table
               head={['Date', 'Target', 'On the day']}
               rows={[
-                ['3 Jan', 'Heaps, Greedy and backlog done', 'Clear the catch-up pile; check the Heaps and Greedy bars'],
-                ['24 Jan', 'DP and Graphs done', 'Solve 3 random DP/Graph Mediums timed; Failed ones come back tomorrow'],
+                ['27 Dec', 'DP done', 'Solve 3 DP Mediums timed; Failed ones come back tomorrow'],
+                ['10 Jan', 'Graphs done', 'Solve 3 Graph Mediums timed; clear the catch-up pile'],
+                ['24 Jan', 'Tries, Heaps and Greedy done', 'Check the Tries, Heaps and Greedy bars on Progress'],
                 ['31 Jan', 'A2Z sheet 100%', 'Problems: Status Todo should be empty'],
                 ['14 Feb', 'Interview-ready test', 'A full mock: 2 problems in 60 minutes, plus one design question'],
                 ['28 Feb', '4+ mocks, 3+ interview loops', 'Count mocks on Prep and interviews on Applications'],

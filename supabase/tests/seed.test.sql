@@ -18,7 +18,7 @@ select is((select count(*)::int from public.problems where status = 'todo' and p
 select is((select count(*)::int from public.problems where planned_week = 1), 21, 'W1 has 21 problems');
 select is((select count(*)::int from public.prep_items), 67, '67 prep items');
 select is((select count(*)::int from public.weeks), 16, '16 weeks');
-select is((select count(*)::int from public.checkpoints), 6, '6 checkpoints');
+select is((select count(*)::int from public.checkpoints), 7, '7 checkpoints');
 select is((select count(*)::int from public.revision_state), 240, 'revision state for done non-theory problems');
 select is((select count(*)::int from public.revision_state where next_due = '2026-12-05'), 11, 'sheet Revision rows due on seed day (theory row excluded)');
 select is((select min(next_due) from public.revision_state where next_due > '2026-12-05'), date '2027-01-25',
@@ -34,16 +34,18 @@ select is((select count(*)::int from public.problems), 417, 'second run adds no 
 -- progress survives a re-seed
 set local cadence.today = '2026-12-07';
 create temp table p as select engine.today_plan(pg_temp.uid(), '2026-12-07') as j;
-select is((select j -> 'solve' -> 0 ->> 'title' from p), 'Rearrange the array in alternating positive and negative items',
-          'W1 day 1 starts with the first planned problem');
+select is((select j -> 'solve' -> 0 ->> 'title' from p), 'Minimum/Maximum Falling Path Sum (DP-12)',
+          'W1 day 1 starts with the next DP problem in sheet order');
 select is((select jsonb_array_length(j -> 'revise') from p), 4, 'W1 day 1: 4 overdue sheet revisions');
 select engine.log_outcome(pg_temp.uid(), ((select j -> 'solve' -> 0 ->> 'id' from p))::uuid, 'clean', 20, '2026-12-07');
-update public.problems set note = 'my note' where source_key = 'a2z:q21';
+update public.problems set note = 'my note' where source_key = 'a2z:q305';
 select engine.seed(pg_temp.uid(), '2026-12-05');
-select is((select status from public.problems where source_key = 'a2z:q21'), 'done', 're-seed keeps status');
-select is((select note from public.problems where source_key = 'a2z:q21'), 'my note', 're-seed keeps notes');
-select is((select leetcode_url from public.problems where source_key = 'a2z:q21'),
-          'https://leetcode.com/problems/rearrange-array-elements-by-sign/', 'plan links applied');
+select is((select status from public.problems where source_key = 'a2z:q305'), 'done', 're-seed keeps status');
+select is((select note from public.problems where source_key = 'a2z:q305'), 'my note', 're-seed keeps notes');
+select is((select leetcode_url from public.problems where source_key = 'a2z:q305'),
+          'https://leetcode.com/problems/minimum-falling-path-sum/', 'plan links applied');
+select is((select gfg_url from public.problems where source_key = 'a2z:q29'),
+          'https://www.geeksforgeeks.org/problems/pascal-triangle0652/1', 'sheet links applied');
 
 select * from finish();
 rollback;

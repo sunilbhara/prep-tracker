@@ -2,11 +2,12 @@ import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence } from 'framer-motion'
 import { ExternalLink, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { AutoSaveText } from '../components/AutoSave'
+import { AutoSaveText, LinkFields } from '../components/AutoSave'
 import { PageHeader } from '../components/Layout'
 import { Panel, PanelHeading, Select } from '../components/Panel'
 import { ConfidenceText, DifficultyText, IntervalLadder, OutcomeText } from '../components/Text'
-import { fetchAttempts, stepName, todayIST, useProblems, useSaveNote } from '../lib/data'
+import { fetchAttempts, stepName, todayIST, useProblems, useSaveNote, useSaveProblemLinks } from '../lib/data'
+import type { ProblemLinks } from '../lib/data'
 import { formatShort } from '../lib/plan'
 import type { Attempt, Problem } from '../lib/types'
 
@@ -35,6 +36,7 @@ function weekAhead(today: string) {
 export function Problems() {
   const problems = useProblems()
   const saveNote = useSaveNote()
+  const saveLinks = useSaveProblemLinks()
 
   if (problems.isPending || problems.isError) {
     return (
@@ -60,6 +62,7 @@ export function Problems() {
       today={todayIST()}
       loadAttempts={fetchAttempts}
       onSaveNote={(id, note) => saveNote.mutateAsync({ id, note })}
+      onSaveLinks={(id, links) => saveLinks.mutateAsync({ id, links })}
     />
   )
 }
@@ -71,9 +74,10 @@ export interface ProblemsViewProps {
   today: string
   loadAttempts: (problemId: string) => Promise<Attempt[]>
   onSaveNote: (problemId: string, note: string) => Promise<unknown>
+  onSaveLinks?: (problemId: string, links: ProblemLinks) => Promise<unknown>
 }
 
-export function ProblemsView({ problems, today, loadAttempts, onSaveNote }: ProblemsViewProps) {
+export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSaveLinks }: ProblemsViewProps) {
   const [q, setQ] = useState('')
   const [step, setStep] = useState('all')
   const [topic, setTopic] = useState('all')
@@ -303,6 +307,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote }: Prob
               today={today}
               loadAttempts={loadAttempts}
               onSaveNote={onSaveNote}
+              onSaveLinks={onSaveLinks}
               onClose={() => setOpenId(null)}
             />
           )}
@@ -321,8 +326,9 @@ function SidePanel({
   today,
   loadAttempts,
   onSaveNote,
+  onSaveLinks,
   onClose,
-}: Pick<ProblemsViewProps, 'today' | 'loadAttempts' | 'onSaveNote'> & { problem: Problem; onClose: () => void }) {
+}: Pick<ProblemsViewProps, 'today' | 'loadAttempts' | 'onSaveNote' | 'onSaveLinks'> & { problem: Problem; onClose: () => void }) {
   const ds = dueState(p, today)
   const attempts = useQuery({ queryKey: ['attempts', p.id], queryFn: () => loadAttempts(p.id) })
   return (
@@ -380,6 +386,20 @@ function SidePanel({
           ))}
         {!p.leetcode_url && !p.gfg_url && !p.tuf_url && <span className="text-muted">No links</span>}
       </div>
+
+      {onSaveLinks && (
+        <section className="border-b border-border px-4 py-3">
+          <PanelHeading>Edit links</PanelHeading>
+          <LinkFields
+            key={p.id}
+            fields={[
+              { key: 'leetcode_url', label: 'LeetCode', initial: p.leetcode_url ?? '', placeholder: 'https://leetcode.com/problems/...' },
+              { key: 'gfg_url', label: 'GFG', initial: p.gfg_url ?? '', placeholder: 'https://www.geeksforgeeks.org/problems/...' },
+            ]}
+            onSave={(links) => onSaveLinks(p.id, links)}
+          />
+        </section>
+      )}
 
       <section className="border-b border-border px-4 py-3">
         <AutoSaveText

@@ -4,7 +4,7 @@ import { ATTEMPTS, PROBLEM_ROWS } from '../test/fixtures'
 import { renderWithQuery } from '../test/render'
 import { ProblemsView } from './Problems'
 
-function setup(onSaveNote = vi.fn().mockResolvedValue(undefined)) {
+function setup(onSaveNote = vi.fn().mockResolvedValue(undefined), onSaveLinks = vi.fn().mockResolvedValue(undefined)) {
   const user = userEvent.setup()
   renderWithQuery(
     <ProblemsView
@@ -12,9 +12,10 @@ function setup(onSaveNote = vi.fn().mockResolvedValue(undefined)) {
       today="2026-12-08"
       loadAttempts={async (id) => ATTEMPTS[id] ?? []}
       onSaveNote={onSaveNote}
+      onSaveLinks={onSaveLinks}
     />,
   )
-  return { user, onSaveNote }
+  return { user, onSaveNote, onSaveLinks }
 }
 
 const bodyRows = () => within(screen.getAllByRole('rowgroup')[1]).getAllByRole('row')
@@ -79,6 +80,49 @@ describe('Problems', () => {
     await user.tab()
     expect(onSaveNote).toHaveBeenCalledWith(PROBLEM_ROWS[2].id, 'Find first dip from right. Then reverse the suffix.')
     expect(await screen.findByText('Saved')).toBeInTheDocument()
+  })
+
+  it('saves a note with the Save button, which is off until the note changes', async () => {
+    const { user, onSaveNote } = setup()
+    await user.click(screen.getByText('Sudoku Solver'))
+    const save = screen.getByRole('button', { name: 'Save' })
+    expect(save).toBeDisabled()
+    await user.type(screen.getByLabelText('Note'), 'Backtrack per cell')
+    await user.click(save)
+    expect(onSaveNote).toHaveBeenCalledTimes(1)
+    expect(onSaveNote).toHaveBeenCalledWith(PROBLEM_ROWS.find((p) => p.title === 'Sudoku Solver')!.id, 'Backtrack per cell')
+    expect(await screen.findByText('Saved')).toBeInTheDocument()
+    expect(save).toBeDisabled()
+  })
+
+  it('says so when a note does not save', async () => {
+    const { user } = setup(vi.fn().mockRejectedValue(new Error('offline')))
+    await user.click(screen.getByText('Sudoku Solver'))
+    await user.type(screen.getByLabelText('Note'), 'x')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    expect(await screen.findByText('Not saved. Try again.')).toBeInTheDocument()
+  })
+
+  it('adds a GFG link and clears nothing else', async () => {
+    const { user, onSaveLinks } = setup()
+    await user.click(screen.getByText('Sudoku Solver'))
+    const p = PROBLEM_ROWS.find((r) => r.title === 'Sudoku Solver')!
+    await user.type(screen.getByLabelText('GFG'), 'https://www.geeksforgeeks.org/problems/solve-the-sudoku')
+    await user.click(screen.getByRole('button', { name: 'Save links' }))
+    expect(onSaveLinks).toHaveBeenCalledWith(p.id, {
+      leetcode_url: p.leetcode_url ?? null,
+      gfg_url: 'https://www.geeksforgeeks.org/problems/solve-the-sudoku',
+    })
+    expect(await screen.findByText('Saved')).toBeInTheDocument()
+  })
+
+  it('refuses a link that is not a web address', async () => {
+    const { user, onSaveLinks } = setup()
+    await user.click(screen.getByText('Sudoku Solver'))
+    await user.type(screen.getByLabelText('GFG'), 'geeksforgeeks')
+    await user.click(screen.getByRole('button', { name: 'Save links' }))
+    expect(onSaveLinks).not.toHaveBeenCalled()
+    expect(screen.getByText('Links must start with https://')).toBeInTheDocument()
   })
 
   it('keeps j/k inside the note field as typing', async () => {

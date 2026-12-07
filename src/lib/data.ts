@@ -120,10 +120,23 @@ export async function fetchAttempts(problemId: string): Promise<Attempt[]> {
 export function useSaveNote() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (v: { id: string; note: string }) =>
-      unwrap(await supabase.from('problems').update({ note: v.note || null }).eq('id', v.id).select('id')),
+    mutationFn: async (v: { id: string; note: string }) => patchRow('problems', v.id, { note: v.note || null }),
     onSuccess: (_d, v) => {
       qc.setQueryData<Problem[]>(problemsKey, (list) => list?.map((p) => (p.id === v.id ? { ...p, note: v.note || null } : p)))
+      qc.invalidateQueries({ queryKey: planKey })
+    },
+  })
+}
+
+export type ProblemLinks = Partial<Pick<Problem, 'leetcode_url' | 'gfg_url'>>
+
+/** Set or clear a problem's LeetCode and GFG links. */
+export function useSaveProblemLinks() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (v: { id: string; links: ProblemLinks }) => patchRow('problems', v.id, v.links),
+    onSuccess: (_d, v) => {
+      qc.setQueryData<Problem[]>(problemsKey, (list) => list?.map((p) => (p.id === v.id ? { ...p, ...v.links } : p)))
       qc.invalidateQueries({ queryKey: planKey })
     },
   })
@@ -207,7 +220,7 @@ export function useSavePrep() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (v: { id: string; patch: Partial<Pick<Prep, 'notes' | 'body' | 'confidence'>> }) =>
-      unwrap(await supabase.from('prep_items').update(v.patch).eq('id', v.id).select('id')),
+      patchRow('prep_items', v.id, v.patch),
     onSuccess: (_d, v) =>
       qc.setQueryData<Prep[]>(prepKey, (list) => list?.map((p) => (p.id === v.id ? { ...p, ...v.patch } : p))),
   })
@@ -275,7 +288,7 @@ export function useSaveApplication() {
   return useMutation({
     mutationFn: async (v: { id?: string; draft: ApplicationDraft }) =>
       v.id
-        ? unwrap(await supabase.from('applications').update(v.draft).eq('id', v.id).select('id'))
+        ? patchRow('applications', v.id, v.draft)
         : unwrap(await supabase.from('applications').insert(v.draft).select('id')),
     onSettled: () => qc.invalidateQueries({ queryKey: applicationsKey }),
   })
@@ -284,7 +297,7 @@ export function useSaveApplication() {
 export function useDeleteApplication() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (id: string) => unwrap(await supabase.from('applications').delete().eq('id', id).select('id')),
+    mutationFn: async (id: string) => deleteRow('applications', id),
     onSettled: () => qc.invalidateQueries({ queryKey: applicationsKey }),
   })
 }
@@ -338,6 +351,18 @@ async function call<T>(fn: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await supabase.rpc(fn, args)
   if (error) throw new Error(error.message)
   return data as T
+}
+
+// Edits and deletes go through POST functions, not PATCH or DELETE requests: some networks
+// (office proxies, antivirus HTTPS scanning) drop those methods. See migration 0010.
+type EditableTable = 'problems' | 'prep_items' | 'applications' | 'companies' | 'resumes'
+
+function patchRow(table: EditableTable, id: string, patch: object): Promise<string> {
+  return call<string>('patch_row', { p_table: table, p_id: id, p_patch: patch })
+}
+
+function deleteRow(table: 'applications' | 'resumes', id: string): Promise<string> {
+  return call<string>('delete_row', { p_table: table, p_id: id })
 }
 
 export function useProgress() {
@@ -411,7 +436,7 @@ export function useSaveCompany() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: async (v: { id: string; patch: CompanyPatch }) =>
-      unwrap(await supabase.from('companies').update(v.patch).eq('id', v.id).select('id')),
+      patchRow('companies', v.id, v.patch),
     onMutate: (v) => {
       qc.setQueryData<Company[]>(companiesKey, (list) => list?.map((c) => (c.id === v.id ? { ...c, ...v.patch } : c)))
     },
@@ -467,7 +492,7 @@ export function useSaveResume() {
   return useMutation({
     mutationFn: async (v: { id?: string; draft: ResumeDraft }) =>
       v.id
-        ? unwrap(await supabase.from('resumes').update(v.draft).eq('id', v.id).select('id'))
+        ? patchRow('resumes', v.id, v.draft)
         : unwrap(await supabase.from('resumes').insert(v.draft).select('id')),
     onSettled: () => qc.invalidateQueries({ queryKey: resumesKey }),
   })
@@ -476,7 +501,7 @@ export function useSaveResume() {
 export function useDeleteResume() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (id: string) => unwrap(await supabase.from('resumes').delete().eq('id', id).select('id')),
+    mutationFn: async (id: string) => deleteRow('resumes', id),
     onSettled: () => qc.invalidateQueries({ queryKey: resumesKey }),
   })
 }
@@ -583,7 +608,7 @@ export type JobSettingsPatch = Partial<Pick<JobSettings, 'min_ctc_lpa' | 'daily_
 export function useSaveJobSettings() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (patch: JobSettingsPatch) => unwrap(await supabase.from('job_settings').update(patch).not('user_id', 'is', null)),
+    mutationFn: async (patch: JobSettingsPatch) => call<null>('patch_job_settings', { p_patch: patch }),
     onSettled: () => qc.invalidateQueries({ queryKey: ['job_settings'] }),
   })
 }

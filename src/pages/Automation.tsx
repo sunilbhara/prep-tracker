@@ -1,4 +1,5 @@
 import { Check, Minus, X } from 'lucide-react'
+import { useState } from 'react'
 import { PageHeader } from '../components/Layout'
 import {
   type AutomationData,
@@ -45,7 +46,7 @@ export function AutomationPage() {
       settings={settings.data ?? null}
       busy={decide.isPending}
       onDecide={(id, accept) => decide.mutate({ id, accept })}
-      onSaveSettings={(patch) => save.mutate(patch)}
+      onSaveSettings={(patch) => save.mutateAsync(patch)}
     />
   )
 }
@@ -99,7 +100,7 @@ export interface AutomationViewProps {
   settings: JobSettings | null
   busy?: boolean
   onDecide: (id: string, accept: boolean) => void
-  onSaveSettings?: (patch: JobSettingsPatch) => void
+  onSaveSettings?: (patch: JobSettingsPatch) => Promise<unknown>
 }
 
 export function AutomationView({ data, suggestions, settings, busy, onDecide, onSaveSettings }: AutomationViewProps) {
@@ -304,7 +305,7 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
             </dd>
             <dt className="text-muted">Daily target</dt>
             <dd>
-              <NumberField label="Jobs to shortlist a day" value={settings.daily_target} onSave={(v) => v && onSaveSettings?.({ daily_target: v })} />{' '}
+              <NumberField label="Jobs to shortlist a day" value={settings.daily_target} onSave={(v) => (v ? onSaveSettings?.({ daily_target: v }) : undefined)} />{' '}
               <span className="text-muted">jobs shortlisted a day</span>
             </dd>
             <dt className="text-muted">Where</dt>
@@ -337,20 +338,50 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
   )
 }
 
-function NumberField({ label, value, onSave }: { label: string; value: number | null; onSave: (v: number | null) => void }) {
+/** A number saved on blur or Enter, with a short status after it. */
+function NumberField({
+  label,
+  value,
+  onSave,
+}: {
+  label: string
+  value: number | null
+  onSave: (v: number | null) => Promise<unknown> | undefined
+}) {
+  const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  const commit = async (raw: string) => {
+    const v = raw === '' ? null : Number(raw)
+    if (v === value) return
+    const pending = onSave(v)
+    if (!pending) return
+    setState('saving')
+    try {
+      await pending
+      setState('saved')
+    } catch {
+      setState('error')
+    }
+  }
   return (
-    <input
-      type="number"
-      min={0}
-      aria-label={label}
-      defaultValue={value ?? ''}
-      key={value ?? 'none'}
-      onBlur={(e) => {
-        const v = e.currentTarget.value === '' ? null : Number(e.currentTarget.value)
-        if (v !== value) onSave(v)
-      }}
-      className="num h-7 w-16 rounded-[6px] border border-border bg-surface px-2 text-[13px]"
-    />
+    <>
+      <input
+        type="number"
+        min={0}
+        aria-label={label}
+        defaultValue={value ?? ''}
+        key={value ?? 'none'}
+        onBlur={(e) => commit(e.currentTarget.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') e.currentTarget.blur()
+        }}
+        className="num h-7 w-16 rounded-[6px] border border-border bg-surface px-2 text-[13px]"
+      />
+      {state !== 'idle' && (
+        <span role="status" className={`ml-2 text-[12px] ${state === 'error' ? 'text-danger' : 'text-muted'}`}>
+          {state === 'saving' ? 'Saving' : state === 'saved' ? 'Saved' : 'Not saved. Try again.'}
+        </span>
+      )}
+    </>
   )
 }
 

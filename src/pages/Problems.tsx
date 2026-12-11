@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence } from 'framer-motion'
-import { Search } from 'lucide-react'
+import { Pin, PinOff, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AutoSaveText, LinkFields } from '../components/AutoSave'
 import { SiteLinks } from '../components/SiteLinks'
@@ -9,7 +9,9 @@ import { Panel, PanelHeading, Select } from '../components/Panel'
 import { ConfidenceText, DifficultyText, IntervalLadder, OutcomeText } from '../components/Text'
 import { fetchAttempts, stepName, todayIST, useProblems, useSaveNote, useSaveProblemLinks } from '../lib/data'
 import type { ProblemLinks } from '../lib/data'
+import { loadPinnedFilters, savePinnedFilters } from '../lib/pinnedFilters'
 import { formatShort } from '../lib/plan'
+import { subtopicIndex, topicStyle } from '../lib/topicColor'
 import type { Attempt, Problem } from '../lib/types'
 
 type DueFilter = 'all' | 'overdue' | 'today' | 'week'
@@ -79,18 +81,26 @@ export interface ProblemsViewProps {
 }
 
 export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSaveLinks }: ProblemsViewProps) {
+  const [initial] = useState(loadPinnedFilters)
   const [q, setQ] = useState('')
-  const [step, setStep] = useState('all')
-  const [topic, setTopic] = useState('all')
-  const [status, setStatus] = useState('all')
-  const [conf, setConf] = useState('all')
-  const [due, setDue] = useState<DueFilter>('all')
+  const [step, setStep] = useState(initial?.step ?? 'all')
+  const [topic, setTopic] = useState(initial?.topic ?? 'all')
+  const [status, setStatus] = useState(initial?.status ?? 'all')
+  const [conf, setConf] = useState(initial?.conf ?? 'all')
+  const [due, setDue] = useState<DueFilter>((initial?.due as DueFilter) ?? 'all')
+  const [pinned, setPinned] = useState(initial !== null)
+
+  // While pinned, the filters as they are now open next time.
+  useEffect(() => {
+    savePinnedFilters(pinned ? { step, topic, status, conf, due } : null)
+  }, [pinned, step, topic, status, conf, due])
   const [cursor, setCursor] = useState(0)
   const [openId, setOpenId] = useState<string | null>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const rowRefs = useRef<(HTMLTableRowElement | null)[]>([])
 
   const steps = useMemo(() => [...new Set(problems.map((p) => p.step))].sort((a, b) => a - b), [problems])
+  const subIndex = useMemo(() => subtopicIndex(problems), [problems])
   // Subtopics of the chosen topic (A2Z step), or all of them
   const topics = useMemo(
     () => [...new Set(problems.filter((p) => step === 'all' || String(p.step) === step).map((p) => p.topic))],
@@ -226,6 +236,19 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
             ['week', 'Due in 7 days'],
           ]}
         />
+        <button
+          type="button"
+          onClick={() => setPinned((v) => !v)}
+          aria-pressed={pinned}
+          aria-label={pinned ? 'Pinned' : 'Pin filters'}
+          title={pinned ? 'Filters open like this next time. Click to unpin.' : 'Open the page with these filters next time'}
+          className={`inline-flex h-7 items-center gap-1.5 rounded-[4px] border px-2 text-[13px] focus:border-accent focus:outline-none ${
+            pinned ? 'border-accent text-accent' : 'border-border text-muted hover:text-text'
+          }`}
+        >
+          {pinned ? <Pin size={14} strokeWidth={1.75} /> : <PinOff size={14} strokeWidth={1.5} />}
+          {pinned ? 'Pinned' : 'Pin filters'}
+        </button>
         <span className="num ml-auto text-[12px] text-muted">{rows.length} rows</span>
       </div>
 
@@ -248,6 +271,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
               {rows.map((p, i) => {
                 const ds = dueState(p, today)
                 const active = i === cursor
+                const tint = topicStyle(p.step, subIndex.get(p.topic) ?? 0)
                 return (
                   <tr
                     key={p.id}
@@ -263,9 +287,15 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
                       active ? 'bg-surface-hover' : 'hover:bg-surface-hover'
                     } ${openId === p.id ? 'shadow-[inset_2px_0_0_var(--c-accent)]' : ''}`}
                   >
-                    <td className="num px-3 text-right text-muted">{i + 1}</td>
-                    <td className="w-full min-w-40 max-w-0 truncate px-3 font-medium">{p.title}</td>
-                    <td className={`px-3 text-muted ${colTopic}`}>{p.topic}</td>
+                    <td className="num topic-bar px-3 text-right text-muted" style={tint}>
+                      {i + 1}
+                    </td>
+                    <td className="topic-title w-full min-w-40 max-w-0 truncate px-3 font-medium" style={tint}>
+                      {p.title}
+                    </td>
+                    <td className={`topic-text px-3 ${colTopic}`} style={tint}>
+                      {p.topic}
+                    </td>
                     <td className="px-3">
                       <DifficultyText value={p.difficulty} />
                     </td>

@@ -116,3 +116,22 @@ kbd {
     scroll-behavior: auto !important;
   }
 }
+
+/* Problems table: titles and topics tinted by A2Z step (--th) and subtopic (--ls). */
+:root {
+  --topic-l: 0.85;
+  --topic-c: 0.07;
+}
+:root.light {
+  --topic-l: 0.46;
+  --topic-c: 0.09;
+}
+.topic-title {
+  color: oklch(calc(var(--topic-l) + var(--ls, 0)) var(--topic-c) var(--th, 200));
+}
+.topic-text {
+  color: oklch(calc(var(--topic-l) - 0.1 + var(--ls, 0) / 2) calc(var(--topic-c) * 0.7) var(--th, 200));
+}
+.topic-bar {
+  box-shadow: inset 3px 0 0 oklch(calc(var(--topic-l) - 0.15) calc(var(--topic-c) + 0.03) var(--th, 200) / 0.8);
+}

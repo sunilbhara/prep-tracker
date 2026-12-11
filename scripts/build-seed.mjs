@@ -109,7 +109,8 @@ for (const [weekStr, items] of Object.entries(PLAN)) {
       if (p.status !== 'todo') console.warn(`note: W${week} Q${it.q} "${p.title}" is already ${p.status}`)
     } else {
       p = {
-        source_key: `a2z:${slug(it.topic)}:${slug(it.title)}`,
+        // The key ignores a "(DP-n)" suffix, so numbering a title never creates a new row.
+        source_key: `a2z:${slug(it.topic)}:${slug(it.title.replace(/\s*\(DP[- ]?\d+\)$/, ''))}`,
         step: STEPS[it.topic],
         topic: it.topic,
         title: it.title,

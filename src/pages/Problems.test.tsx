@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ATTEMPTS, PROBLEM_ROWS } from '../test/fixtures'
 import { renderWithQuery } from '../test/render'
@@ -123,6 +123,19 @@ describe('Problems', () => {
     await user.click(screen.getByRole('button', { name: 'Save links' }))
     expect(onSaveLinks).not.toHaveBeenCalled()
     expect(screen.getByText('Links must start with https://')).toBeInTheDocument()
+  })
+
+  it('pins the filters so the page opens with them next time', async () => {
+    localStorage.clear()
+    const first = setup()
+    await first.user.selectOptions(screen.getByLabelText('Status'), 'todo')
+    await first.user.click(screen.getByRole('button', { name: /Pin filters/ }))
+    expect(JSON.parse(localStorage.getItem('cadence.problems.filters')!)).toMatchObject({ status: 'todo' })
+    cleanup()
+    setup()
+    expect(screen.getByLabelText('Status')).toHaveValue('todo')
+    await userEvent.click(screen.getByRole('button', { name: /Pinned/ }))
+    expect(localStorage.getItem('cadence.problems.filters')).toBeNull()
   })
 
   it('keeps j/k inside the note field as typing', async () => {

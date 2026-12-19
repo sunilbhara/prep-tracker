@@ -3,7 +3,7 @@ import { Flame, Undo2 } from 'lucide-react'
 import { SiteLinks } from '../components/SiteLinks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PageHeader } from '../components/Layout'
-import { Bar, Stat } from '../components/Stats'
+import { Momentum } from '../components/Momentum'
 import { DifficultyText, IntervalLadder, OutcomeText } from '../components/Text'
 import {
   isPrePlan,
@@ -88,6 +88,7 @@ export function Today() {
       onUndo={(problemId, attemptId) => undo.mutate({ problemId, attemptId })}
       onPrep={(itemId, done) => prep.mutate({ itemId, done })}
       onLightDay={(light) => dayType.mutate({ date: plan.data.date, type: light ? 'light' : 'normal' })}
+      momentum={<Momentum topics={[...plan.data.solve, ...plan.data.revise].map((p) => p.topic)} />}
     />
   )
 }
@@ -102,9 +103,10 @@ export interface TodayViewProps {
   onUndo: (problemId: string, attemptId: string) => void
   onPrep: (itemId: string, done: boolean) => void
   onLightDay: (light: boolean) => void
+  momentum?: React.ReactNode
 }
 
-export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onLightDay }: TodayViewProps) {
+export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onLightDay, momentum }: TodayViewProps) {
   const [focusKey, setFocusKey] = useState<string | null>(null)
   const rowRefs = useRef(new Map<string, HTMLDivElement>())
 
@@ -206,41 +208,35 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
         </span>
       </PageHeader>
 
-      <div className="grid grid-cols-2 border-b border-border text-[13px] md:grid-cols-4">
-        <Stat label={`Week ${plan.plan_week}`}>
-          <span className="num text-text">{plan.week.done_new}</span>
-          <span className="num text-muted">/{plan.week.target}</span>
-          <span className="text-muted"> new</span>
-          <Bar done={plan.week.done_new} total={plan.week.target} label={`${Math.min(100, Math.round((plan.week.done_new / Math.max(plan.week.target, 1)) * 100))}% of week target`} />
-        </Stat>
-        <Stat label="Left today">
-          <span className="num text-text">{remaining}</span>
-          <span className="ml-2 hidden gap-2 text-[12px] lg:inline-flex">
-            {sections.map((s) => (
-              <span key={s.kind} className={TONE[s.kind].text}>
-                <span className="num">{s.open.length}</span> {TONE[s.kind].title.toLowerCase()}
-              </span>
-            ))}
-          </span>
-        </Stat>
-        <Stat label="Catch-up">
-          <span className={`num ${plan.catch_up.size > 0 ? 'text-warning' : 'text-text'}`}>{plan.catch_up.size}</span>
-          <span className="text-muted">{plan.catch_up.size === 0 ? ' clear' : ' for Fri night / Sat'}</span>
-        </Stat>
-        <Stat label="Checkpoint">
-          {plan.checkpoint ? (
-            <span title={plan.checkpoint.title}>
-              <span className="num text-text">{formatShort(plan.checkpoint.due_on)}</span>
-              <span className="text-muted">
-                {' · '}
-                <span className="num">{plan.checkpoint.days_left}</span> days
-              </span>
-              <span className="block truncate text-[12px] text-muted">{plan.checkpoint.title}</span>
-            </span>
-          ) : (
-            <span className="text-muted">None left</span>
-          )}
-        </Stat>
+      <div className="border-b border-border px-4 py-4 md:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+          <div className="min-w-0">
+            {plan.checkpoint ? (
+              <>
+                <p className="text-[22px] font-semibold leading-7">{plan.checkpoint.title}</p>
+                <p className="text-[13px] text-muted">
+                  <span className="num text-accent">{plan.checkpoint.days_left}</span> days left, due{' '}
+                  <span className="num">{formatShort(plan.checkpoint.due_on)}</span>
+                </p>
+              </>
+            ) : (
+              <p className="text-[22px] font-semibold leading-7">All checkpoints met</p>
+            )}
+          </div>
+          <p className="text-[13px] text-muted">
+            <span className="num text-[22px] text-text">{remaining}</span> left today
+            {plan.catch_up.size > 0 && (
+              <>
+                , <span className="num text-warning">{plan.catch_up.size}</span> catch-up for Fri night / Sat
+              </>
+            )}
+          </p>
+        </div>
+        <WeekTicks done={plan.week.done_new} target={plan.week.target} />
+        <p className="mt-1.5 text-[13px] text-muted">
+          <span className="num text-text">{plan.week.done_new}</span> of <span className="num">{plan.week.target}</span> new
+          problems this week
+        </p>
       </div>
 
       {notes.map((n) => (
@@ -254,11 +250,13 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
         </p>
       )}
 
+      {momentum}
+
       {sections.map((s) => (
         <section key={s.kind} aria-labelledby={`h-${s.kind}`}>
           <h2 id={`h-${s.kind}`} className="flex h-10 items-end gap-2 px-4 pb-1.5 md:px-6">
             <span aria-hidden className={`mb-[5px] h-2 w-2 rounded-[2px] ${TONE[s.kind].bar}`} />
-            <span className="text-[12px] font-semibold uppercase tracking-wide text-text">{TONE[s.kind].title}</span>
+            <span className="text-[13px] font-semibold text-text">{TONE[s.kind].title}</span>
             <span className={`num text-[12px] ${TONE[s.kind].text}`}>{s.open.length}</span>
             <span className="ml-auto hidden text-[12px] font-normal text-muted sm:inline">{TONE[s.kind].hint}</span>
           </h2>
@@ -269,6 +267,7 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
                   key={row.key}
                   row={row}
                   current={current?.key === row.key}
+                  first={flat[0]?.key === row.key}
                   onFocus={() => setFocusKey(row.key)}
                   onLog={(o) => log(row, o)}
                   refCb={(el) => {
@@ -287,7 +286,7 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
 
       {logged.length > 0 && (
         <section className="mt-6" aria-labelledby="h-logged">
-          <h2 id="h-logged" className="px-4 pb-1.5 text-[12px] font-medium uppercase tracking-wide text-muted md:px-6">
+          <h2 id="h-logged" className="px-4 pb-1.5 text-[13px] font-medium text-muted md:px-6">
             Logged today
           </h2>
           <ul className="border-y border-border">
@@ -308,7 +307,7 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
                     onClick={() =>
                       row.prep ? onPrep(row.prep.id, false) : attemptId && onUndo(row.problem!.id, attemptId)
                     }
-                    className="flex items-center gap-1 rounded-[4px] px-1.5 py-0.5 text-muted hover:bg-surface-hover hover:text-text disabled:opacity-40"
+                    className="flex items-center gap-1 rounded-[6px] px-1.5 py-0.5 text-muted hover:bg-surface-hover hover:text-text disabled:opacity-40"
                     aria-label={`Undo ${title}`}
                   >
                     <Undo2 size={14} strokeWidth={1.5} /> Undo
@@ -322,7 +321,7 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
 
       {plan.trimmed.length > 0 && (
         <section className="mt-6" aria-labelledby="h-trimmed">
-          <h2 id="h-trimmed" className="px-4 pb-1.5 text-[12px] font-medium uppercase tracking-wide text-muted md:px-6">
+          <h2 id="h-trimmed" className="px-4 pb-1.5 text-[13px] font-medium text-muted md:px-6">
             Dropped from catch-up
           </h2>
           <ul className="border-y border-border">
@@ -368,7 +367,7 @@ export function BeforeStart({ plan }: { plan: PrePlan }) {
       <section aria-labelledby="h-first">
         <h2 id="h-first" className="flex h-10 items-end gap-2 px-4 pb-1.5 md:px-6">
           <span aria-hidden className="mb-[5px] h-2 w-2 rounded-[2px] bg-accent" />
-          <span className="text-[12px] font-semibold uppercase tracking-wide text-text">First up</span>
+          <span className="text-[13px] font-semibold text-text">First up</span>
         </h2>
         <ul className="border-y border-border">
           {plan.first_day.map((p) => (
@@ -399,6 +398,17 @@ function dayNotes(plan: TodayPlan): { text: string; cls: string }[] {
   return notes
 }
 
+/** One tick per new problem in the week's target, filled as they are solved. */
+function WeekTicks({ done, target }: { done: number; target: number }) {
+  return (
+    <div role="img" aria-label={`${done} of ${target} new problems this week`} className="mt-3 flex gap-[3px]">
+      {Array.from({ length: target }, (_, i) => (
+        <span key={i} className={`h-2.5 flex-1 rounded-[2px] ${i < done ? 'bg-accent' : 'bg-border'}`} />
+      ))}
+    </div>
+  )
+}
+
 function emptyText(kind: RowKind, total: number) {
   if (total > 0) return 'All logged.'
   if (kind === 'revise') return 'No revisions due.'
@@ -411,12 +421,14 @@ function emptyText(kind: RowKind, total: number) {
 function TodayRow({
   row,
   current,
+  first,
   onFocus,
   onLog,
   refCb,
 }: {
   row: Row
   current: boolean
+  first: boolean
   onFocus: () => void
   onLog: (o: Outcome | 'done') => void
   refCb: (el: HTMLDivElement | null) => void
@@ -443,12 +455,13 @@ function TodayRow({
         className={`absolute inset-y-0 left-0 w-0.5 transition-opacity duration-150 ${TONE[row.kind].bar} ${current ? 'opacity-100' : 'opacity-0 group-hover:opacity-40'}`}
       />
       <div
-        className={`flex flex-col gap-2 px-4 py-2.5 transition-colors duration-150 sm:flex-row sm:items-center md:px-6 ${
-          current ? TONE[row.kind].tint : 'hover:bg-surface-hover'
-        }`}
+        className={`flex flex-col gap-2 px-4 transition-colors duration-150 sm:flex-row sm:items-center md:px-6 ${
+          first ? 'py-4' : 'py-2.5'
+        } ${current ? TONE[row.kind].tint : 'hover:bg-surface-hover'}`}
       >
         <div className="min-w-0 flex-1">
-          <div className="truncate font-medium">{title}</div>
+          {first && <div className={`text-[13px] font-medium ${TONE[row.kind].text}`}>Start here</div>}
+          <div className={first ? 'text-[20px] font-semibold leading-7' : 'truncate font-medium'}>{title}</div>
           <div className="flex flex-wrap items-center gap-x-3 text-[13px] text-muted">
             {p ? (
               <>
@@ -483,7 +496,7 @@ function OutcomeButton({ label, k, cls, onClick }: { label: string; k: string; c
       type="button"
       tabIndex={-1}
       onClick={onClick}
-      className={`flex h-7 flex-1 items-center justify-center gap-1.5 rounded-[4px] border bg-surface px-2.5 text-[13px] font-medium transition-colors duration-150 sm:flex-none ${cls}`}
+      className={`flex h-7 flex-1 items-center justify-center gap-1.5 rounded-[6px] border bg-surface px-2.5 text-[13px] font-medium transition-colors duration-150 sm:flex-none ${cls}`}
     >
       {label}
       <span className="num hidden text-[11px] font-normal opacity-60 sm:inline">{k}</span>

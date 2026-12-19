@@ -51,7 +51,7 @@ export function CodeBlock({ code, language }: { code: string; language?: string 
       className={
         full
           ? 'fixed inset-3 z-50 flex flex-col overflow-auto rounded-[6px] border border-border bg-bg shadow-xl'
-          : 'rounded-[4px] border border-border bg-bg'
+          : 'rounded-[6px] border border-border bg-bg'
       }
     >
       {bar}

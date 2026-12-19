@@ -62,7 +62,7 @@ export function Layout() {
               end={to === '/'}
               title={`${label} (${key})`}
               className={({ isActive }) =>
-                `relative flex h-8 items-center gap-2.5 rounded-[4px] px-2 text-[13px] transition-colors duration-150 ${
+                `relative flex h-8 items-center gap-2.5 rounded-[6px] px-2 text-[13px] transition-colors duration-150 ${
                   isActive
                     ? 'bg-accent/[0.09] font-medium text-text before:absolute before:inset-y-1.5 before:-left-2 before:w-0.5 before:rounded-[1px] before:bg-accent'
                     : 'text-muted hover:bg-surface-hover hover:text-text'
@@ -83,7 +83,7 @@ export function Layout() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new KeyboardEvent('keydown', { key: '?' }))}
-            className="flex h-8 w-full items-center gap-2.5 rounded-[4px] px-2 text-[13px] text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-text"
+            className="flex h-8 w-full items-center gap-2.5 rounded-[6px] px-2 text-[13px] text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-text"
           >
             <Keyboard {...iconProps} />
             Shortcuts
@@ -92,7 +92,7 @@ export function Layout() {
           <button
             type="button"
             onClick={toggle}
-            className="flex h-8 w-full items-center gap-2.5 rounded-[4px] px-2 text-[13px] text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-text"
+            className="flex h-8 w-full items-center gap-2.5 rounded-[6px] px-2 text-[13px] text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-text"
           >
             {theme === 'dark' ? <Sun {...iconProps} /> : <Moon {...iconProps} />}
             {theme === 'dark' ? 'Light theme' : 'Dark theme'}
@@ -100,7 +100,7 @@ export function Layout() {
           <button
             type="button"
             onClick={() => signOut()}
-            className="flex h-8 w-full items-center gap-2.5 rounded-[4px] px-2 text-[13px] text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-text"
+            className="flex h-8 w-full items-center gap-2.5 rounded-[6px] px-2 text-[13px] text-muted transition-colors duration-150 hover:bg-surface-hover hover:text-text"
           >
             <LogOut {...iconProps} />
             Sign out
@@ -148,8 +148,8 @@ export function Layout() {
 
 export function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <header className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-2 md:px-6">
-      <h1 className="text-[20px] font-semibold leading-7">{title}</h1>
+    <header className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-3 md:px-6">
+      <h1 className="text-[24px] font-semibold leading-8 tracking-[-0.01em]">{title}</h1>
       {children}
     </header>
   )

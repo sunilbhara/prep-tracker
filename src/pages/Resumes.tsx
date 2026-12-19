@@ -83,7 +83,7 @@ export function ResumesView({ resumes, apps, onSave, onDelete }: ResumesViewProp
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="ml-auto flex h-7 items-center gap-1.5 rounded-[4px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
+          className="ml-auto flex h-7 items-center gap-1.5 rounded-[6px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
         >
           <Plus size={14} strokeWidth={1.5} />
           Add resume
@@ -177,7 +177,7 @@ function OpenLink({ href, children }: { href: string; children: React.ReactNode 
 }
 
 const INPUT =
-  'h-7 w-full rounded-[4px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
+  'h-7 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
 const clean = (v: string | null) => (v && v.trim() ? v.trim() : null)
 
 function ResumeForm({
@@ -273,10 +273,10 @@ function ResumeForm({
           </p>
         )}
         <div className="flex items-center gap-2 pt-1">
-          <button type="submit" disabled={busy} className="h-7 rounded-[4px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50">
+          <button type="submit" disabled={busy} className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50">
             {resume ? 'Save' : 'Add resume'}
           </button>
-          <button type="button" onClick={onClose} className="h-7 rounded-[4px] px-2 text-muted hover:text-text">
+          <button type="button" onClick={onClose} className="h-7 rounded-[6px] px-2 text-muted hover:text-text">
             Cancel
           </button>
           {onDelete &&
@@ -285,7 +285,7 @@ function ResumeForm({
                 type="button"
                 disabled={busy}
                 onClick={() => run(onDelete)}
-                className="ml-auto h-7 rounded-[4px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
+                className="ml-auto h-7 rounded-[6px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
               >
                 Confirm delete
               </button>

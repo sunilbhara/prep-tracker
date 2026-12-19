@@ -44,7 +44,7 @@ export function Panel({
           onClick={toggleWide}
           aria-label={wide ? 'Shrink panel' : 'Expand panel'}
           title={wide ? 'Shrink panel' : 'Expand panel'}
-          className="hidden rounded-[4px] p-1 text-muted hover:bg-surface-hover hover:text-text md:block"
+          className="hidden rounded-[6px] p-1 text-muted hover:bg-surface-hover hover:text-text md:block"
         >
           {wide ? <Minimize2 size={16} strokeWidth={1.5} /> : <Maximize2 size={16} strokeWidth={1.5} />}
         </button>
@@ -52,7 +52,7 @@ export function Panel({
           type="button"
           onClick={onClose}
           aria-label="Close panel"
-          className="rounded-[4px] p-1 text-muted hover:bg-surface-hover hover:text-text"
+          className="rounded-[6px] p-1 text-muted hover:bg-surface-hover hover:text-text"
         >
           <X size={16} strokeWidth={1.5} />
         </button>
@@ -81,7 +81,7 @@ export function Select({
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`h-7 rounded-[4px] border bg-bg px-2 text-[13px] focus:border-accent focus:outline-none ${
+      className={`h-7 rounded-[6px] border bg-bg px-2 text-[13px] focus:border-accent focus:outline-none ${
         value === neutral ? 'border-border text-muted' : 'border-accent text-text'
       }`}
     >
@@ -96,5 +96,5 @@ export function Select({
 
 /** Section heading inside a panel. */
 export function PanelHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-1.5 text-[12px] font-medium uppercase tracking-wide text-muted">{children}</h3>
+  return <h3 className="mb-1.5 text-[13px] font-medium text-muted">{children}</h3>
 }

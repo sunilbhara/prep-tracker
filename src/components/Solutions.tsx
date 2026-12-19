@@ -42,7 +42,7 @@ export function Solutions({ problemId }: { problemId: string }) {
               </button>
             </div>
             {s.revision_note && (
-              <div className="rounded-[4px] border border-accent/40 px-3 py-2">
+              <div className="rounded-[6px] border border-accent/40 px-3 py-2">
                 <Markdown text={s.revision_note} />
               </div>
             )}
@@ -51,7 +51,7 @@ export function Solutions({ problemId }: { problemId: string }) {
         ))}
         {adding ? (
           <div className="flex flex-col gap-2">
-            <select aria-label="Language" value={language} onChange={(e) => setLanguage(e.target.value)} className="h-7 w-40 rounded-[4px] border border-border bg-bg px-1.5 text-[13px]">
+            <select aria-label="Language" value={language} onChange={(e) => setLanguage(e.target.value)} className="h-7 w-40 rounded-[6px] border border-border bg-bg px-1.5 text-[13px]">
               {LANGUAGES.map((l) => (
                 <option key={l}>{l}</option>
               ))}
@@ -64,10 +64,10 @@ export function Solutions({ problemId }: { problemId: string }) {
               onChange={(e) => setCode(e.target.value)}
               spellCheck={false}
               placeholder="Paste the accepted code"
-              className="num w-full rounded-[4px] border border-border bg-bg px-2 py-1.5 text-[12px] focus:border-accent focus:outline-none"
+              className="num w-full rounded-[6px] border border-border bg-bg px-2 py-1.5 text-[12px] focus:border-accent focus:outline-none"
             />
             <div className="flex gap-2">
-              <button type="button" onClick={save} disabled={add.isPending || !code.trim()} className="h-7 rounded-[4px] bg-accent px-3 text-[13px] font-medium text-bg disabled:opacity-50">
+              <button type="button" onClick={save} disabled={add.isPending || !code.trim()} className="h-7 rounded-[6px] bg-accent px-3 text-[13px] font-medium text-bg disabled:opacity-50">
                 Save code
               </button>
               <button type="button" onClick={() => setAdding(false)} className="h-7 px-2 text-[13px] text-muted hover:text-text">
@@ -76,7 +76,7 @@ export function Solutions({ problemId }: { problemId: string }) {
             </div>
           </div>
         ) : (
-          <button type="button" onClick={() => setAdding(true)} className="h-7 self-start rounded-[4px] border border-border px-2 text-[13px] text-muted hover:text-text">
+          <button type="button" onClick={() => setAdding(true)} className="h-7 self-start rounded-[6px] border border-border px-2 text-[13px] text-muted hover:text-text">
             Add code
           </button>
         )}

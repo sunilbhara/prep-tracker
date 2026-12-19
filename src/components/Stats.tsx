@@ -4,9 +4,9 @@ import { ease } from '../lib/motion'
 
 export function Stat({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="min-w-0 border-b border-r border-border px-4 py-2.5 md:border-b-0 md:px-6 md:last:border-r-0">
-      <div className="text-[11px] font-medium uppercase tracking-wide text-muted">{label}</div>
-      <div className="mt-0.5">{children}</div>
+    <div className="min-w-0 border-b border-r border-border px-4 py-3 md:border-b-0 md:px-6 md:last:border-r-0">
+      <div className="text-[13px] font-medium text-muted">{label}</div>
+      <div className="mt-1 [&>.num:first-child]:text-[22px] [&>.num:first-child]:leading-7">{children}</div>
     </div>
   )
 }
@@ -29,7 +29,7 @@ export function Bar({
   const pct = Math.min(100, Math.round((done / Math.max(total, 1)) * 100))
   return (
     <span
-      className={`block h-1 w-full overflow-hidden rounded-[1px] bg-border ${className}`}
+      className={`block h-1.5 w-full overflow-hidden rounded-full bg-border ${className}`}
       role="img"
       aria-label={label ?? `${pct}%`}
     >

@@ -53,12 +53,12 @@ export function Login() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 h-8 w-full rounded-[4px] border border-border bg-bg px-2 text-[14px] focus:border-accent focus:outline-none"
+              className="mt-1 h-8 w-full rounded-[6px] border border-border bg-bg px-2 text-[14px] focus:border-accent focus:outline-none"
             />
             <button
               type="submit"
               disabled={state.kind === 'sending'}
-              className="mt-3 h-8 w-full rounded-[4px] bg-accent text-[13px] font-medium text-bg transition-opacity duration-150 hover:opacity-90 disabled:opacity-60"
+              className="mt-3 h-8 w-full rounded-[6px] bg-accent text-[13px] font-medium text-bg transition-opacity duration-150 hover:opacity-90 disabled:opacity-60"
             >
               {state.kind === 'sending' ? 'Sending' : 'Send sign-in link'}
             </button>

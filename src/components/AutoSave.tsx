@@ -47,7 +47,7 @@ export function AutoSaveText({
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between gap-2">
-        <label htmlFor={id} className="text-[12px] font-medium uppercase tracking-wide text-muted">
+        <label htmlFor={id} className="text-[13px] font-medium text-muted">
           {label}
           {hint && <span className="ml-2 font-normal normal-case tracking-normal">{hint}</span>}
         </label>
@@ -68,7 +68,7 @@ export function AutoSaveText({
         }}
         rows={rows}
         placeholder={placeholder}
-        className="w-full resize-y rounded-[4px] border border-border bg-bg px-2 py-1.5 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
+        className="w-full resize-y rounded-[6px] border border-border bg-bg px-2 py-1.5 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
       />
       <div className="mt-1.5 flex justify-end">
         <SaveButton disabled={!dirty || state === 'saving'} onClick={save} />
@@ -83,7 +83,7 @@ export function SaveButton({ disabled, onClick, label = 'Save' }: { disabled?: b
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="h-7 rounded-[4px] bg-accent px-3 text-[13px] font-medium text-bg hover:opacity-90 disabled:opacity-50"
+      className="h-7 rounded-[6px] bg-accent px-3 text-[13px] font-medium text-bg hover:opacity-90 disabled:opacity-50"
     >
       {label}
     </button>
@@ -141,7 +141,7 @@ export function LinkFields({
             onKeyDown={(e) => {
               if (e.key === 'Enter') save()
             }}
-            className="h-7 min-w-0 flex-1 rounded-[4px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
+            className="h-7 min-w-0 flex-1 rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
           />
         </div>
       ))}

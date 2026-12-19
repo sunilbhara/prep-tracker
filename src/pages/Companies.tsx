@@ -122,7 +122,7 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
       </PageHeader>
 
       <section aria-label="Today's picks" className="border-b border-border px-4 py-3 md:px-6">
-        <h2 className="mb-1.5 text-[12px] font-medium uppercase tracking-wide text-muted">Check today</h2>
+        <h2 className="mb-1.5 text-[13px] font-medium text-muted">Check today</h2>
         <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
           {picks.map((p) => (
             <li key={p.id}>
@@ -142,7 +142,7 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search"
             aria-label="Search companies"
-            className="h-7 w-48 rounded-[4px] border border-border bg-bg pl-7 pr-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
+            className="h-7 w-48 rounded-[6px] border border-border bg-bg pl-7 pr-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
           />
         </label>
         <Select
@@ -213,7 +213,7 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
                       aria-label={`Priority for ${r.name}`}
                       value={r.priority}
                       onChange={(e) => onSave(r.id, { priority: Number(e.target.value) as 1 | 2 | 3 })}
-                      className="h-6 rounded-[4px] border border-border bg-bg px-1 text-[12px] focus:border-accent focus:outline-none"
+                      className="h-6 rounded-[6px] border border-border bg-bg px-1 text-[12px] focus:border-accent focus:outline-none"
                     >
                       <option value={1}>Dream</option>
                       <option value={2}>Target</option>

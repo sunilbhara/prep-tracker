@@ -23,7 +23,7 @@ export function Guide() {
       </PageHeader>
       <div className="mx-auto flex max-w-[1100px] gap-10 px-4 py-6 md:px-6">
         <nav aria-label="On this page" className="sticky top-6 hidden w-48 shrink-0 self-start text-[13px] lg:block">
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-muted">On this page</p>
+          <p className="mb-2 text-[13px] font-medium text-muted">On this page</p>
           <ul className="flex flex-col gap-1.5">
             {SECTIONS.map(([id, label]) => (
               <li key={id}>

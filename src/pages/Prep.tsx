@@ -185,7 +185,7 @@ export function PrepView({ items, today, onToggle, onSave }: PrepViewProps) {
         <div className="min-w-0 flex-1 overflow-auto">
           {groups.map((g) => (
             <section key={g.track} aria-label={g.track}>
-              <h2 className="sticky top-0 z-10 flex h-8 items-center gap-2 border-b border-border bg-surface px-4 text-[12px] font-medium uppercase tracking-wide text-prep md:px-6">
+              <h2 className="sticky top-0 z-10 flex h-8 items-center gap-2 border-b border-border bg-surface px-4 text-[13px] font-medium text-prep md:px-6">
                 {g.track}
                 <span className="num font-normal normal-case tracking-normal text-muted">
                   {g.all.filter((p) => p.status === 'done').length}/{g.all.length}
@@ -255,7 +255,7 @@ function DoneToggle({ item: p, onToggle }: { item: Prep; onToggle: PrepViewProps
         e.stopPropagation()
         onToggle(p.id, !done)
       }}
-      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border transition-colors duration-150 ${
+      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-150 ${
         done ? 'border-prep bg-prep text-bg' : 'border-border hover:border-prep'
       }`}
     >
@@ -363,7 +363,7 @@ function PrepPanel({
           <button
             type="button"
             onClick={() => onToggle(p.id, !done)}
-            className="h-7 rounded-[4px] border border-border px-2 text-[13px] text-muted hover:border-prep hover:text-text"
+            className="h-7 rounded-[6px] border border-border px-2 text-[13px] text-muted hover:border-prep hover:text-text"
           >
             {done ? 'Mark not done' : 'Mark done'}
             <kbd className="ml-2">x</kbd>

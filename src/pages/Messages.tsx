@@ -48,7 +48,7 @@ export function MessagesPage() {
                 value={values[key] ?? ''}
                 onChange={(e) => set(key, e.target.value)}
                 placeholder={example}
-                className="h-7 w-full rounded-[4px] border border-border bg-bg px-2 text-[13px] text-text placeholder:text-muted focus:border-accent focus:outline-none"
+                className="h-7 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] text-text placeholder:text-muted focus:border-accent focus:outline-none"
               />
             </label>
           ))}
@@ -82,7 +82,7 @@ function Draft({ template: t, values }: { template: Template; values: Values }) 
     setCopied(what)
     setTimeout(() => setCopied(null), 1500)
   }
-  const button = 'flex h-7 items-center gap-1.5 rounded-[4px] border border-border px-2 text-[13px] hover:bg-surface-hover'
+  const button = 'flex h-7 items-center gap-1.5 rounded-[6px] border border-border px-2 text-[13px] hover:bg-surface-hover'
 
   return (
     <article className="rounded-[6px] border border-border bg-surface p-3">
@@ -102,7 +102,7 @@ function Draft({ template: t, values }: { template: Template; values: Values }) 
         aria-label={t.title}
         value={text}
         onChange={(e) => setEdited(e.target.value)}
-        className="field-sizing-content mt-2 w-full resize-y rounded-[4px] border border-border bg-bg px-2 py-1.5 text-[13px] leading-relaxed focus:border-accent focus:outline-none"
+        className="field-sizing-content mt-2 w-full resize-y rounded-[6px] border border-border bg-bg px-2 py-1.5 text-[13px] leading-relaxed focus:border-accent focus:outline-none"
       />
       <div className="mt-2 flex items-center gap-2">
         <button type="button" onClick={() => copy('body', text)} className={button}>

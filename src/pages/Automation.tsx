@@ -213,7 +213,7 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
                     type="button"
                     disabled={busy}
                     onClick={() => onDecide(s.id, true)}
-                    className="h-7 rounded-[4px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
+                    className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
                   >
                     Accept
                   </button>
@@ -221,7 +221,7 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
                     type="button"
                     disabled={busy}
                     onClick={() => onDecide(s.id, false)}
-                    className="h-7 rounded-[4px] px-2 text-muted hover:text-text disabled:opacity-50"
+                    className="h-7 rounded-[6px] px-2 text-muted hover:text-text disabled:opacity-50"
                   >
                     Dismiss
                   </button>
@@ -321,7 +321,7 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
           </dl>
           {settings.answers && Object.keys(settings.answers).length > 0 && (
             <>
-              <h3 className="mt-4 px-4 text-[11px] font-medium uppercase tracking-wide text-muted md:px-6">Standard answers</h3>
+              <h3 className="mt-4 px-4 text-[13px] font-medium text-muted md:px-6">Standard answers</h3>
               <dl className="mt-1 grid gap-x-6 gap-y-1 px-4 text-[13px] sm:grid-cols-[180px_1fr] md:px-6">
                 {Object.entries(settings.answers).map(([q, a]) => (
                   <div key={q} className="contents">
@@ -397,7 +397,7 @@ function effect(s: Suggestion): string {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section aria-label={title} className="border-b border-border pb-4">
-      <h2 className="flex h-9 items-center px-4 text-[12px] font-medium uppercase tracking-wide text-muted md:px-6">{title}</h2>
+      <h2 className="flex h-9 items-center px-4 text-[13px] font-medium text-muted md:px-6">{title}</h2>
       {children}
     </section>
   )

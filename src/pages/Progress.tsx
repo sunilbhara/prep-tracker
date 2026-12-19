@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Activity } from '../components/Activity'
 import { PageHeader } from '../components/Layout'
 import { SolvedChart } from '../components/SolvedChart'
 import { Bar, Stat, Ticker } from '../components/Stats'
@@ -126,6 +127,12 @@ export function ProgressView({ data, onSaveReview, onAcceptReplan }: ProgressVie
         )}
       </Section>
 
+      <Section title="Activity" tone="bg-success">
+        <div className="overflow-x-auto px-4 py-3 md:px-6">
+          <Activity />
+        </div>
+      </Section>
+
       <Section title="Problems solved" tone="bg-accent">
         <div className="px-4 py-3 md:px-6">
           <SolvedChart weeks={data.weeks} baseline={baseline} currentWeek={data.plan_week} />
@@ -151,7 +158,7 @@ export function ProgressView({ data, onSaveReview, onAcceptReplan }: ProgressVie
 function Section({ title, tone, children }: { title: string; tone: string; children: React.ReactNode }) {
   return (
     <section aria-label={title} className="min-w-0 border-b border-border">
-      <h2 className="flex h-9 items-center gap-2 px-4 text-[12px] font-medium uppercase tracking-wide text-muted md:px-6">
+      <h2 className="flex h-9 items-center gap-2 px-4 text-[13px] font-medium text-muted md:px-6">
         <span aria-hidden className={`h-2 w-2 rounded-[1px] ${tone}`} />
         {title}
       </h2>
@@ -217,7 +224,7 @@ function ReviewForm({
   }
 
   const input =
-    'h-7 rounded-[4px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
+    'h-7 rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
 
   return (
     <form onSubmit={submit} className="px-4 pb-3 text-[13px] md:px-6">
@@ -247,7 +254,7 @@ function ReviewForm({
         <button
           type="submit"
           disabled={state === 'saving'}
-          className="h-7 rounded-[4px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
+          className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
         >
           {week.reviewed_at ? 'Update review' : 'Save review'}
         </button>
@@ -274,7 +281,7 @@ function ReviewForm({
               type="button"
               onClick={accept}
               disabled={accepting}
-              className="h-7 rounded-[4px] border border-accent/50 px-2 text-accent hover:bg-accent/10 disabled:opacity-50"
+              className="h-7 rounded-[6px] border border-accent/50 px-2 text-accent hover:bg-accent/10 disabled:opacity-50"
             >
               Accept
             </button>

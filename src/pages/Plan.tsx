@@ -129,7 +129,7 @@ export function PlanView({ today }: { today: string }) {
                 <p className="mt-1 text-[14px]">{p.goal}</p>
                 <div className="mt-2 grid gap-4 text-[13px] md:grid-cols-2">
                   <div>
-                    <h3 className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted">Study</h3>
+                    <h3 className="mb-1 text-[13px] font-medium text-muted">Study</h3>
                     <ul className="list-disc space-y-0.5 pl-4 text-muted">
                       {p.study.map((s) => (
                         <li key={s}>{s}</li>
@@ -137,7 +137,7 @@ export function PlanView({ today }: { today: string }) {
                     </ul>
                   </div>
                   <div>
-                    <h3 className="mb-1 text-[11px] font-medium uppercase tracking-wide text-muted">Job search</h3>
+                    <h3 className="mb-1 text-[13px] font-medium text-muted">Job search</h3>
                     <ul className="list-disc space-y-0.5 pl-4 text-muted">
                       {p.jobs.map((s) => (
                         <li key={s}>{s}</li>

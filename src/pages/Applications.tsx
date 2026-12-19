@@ -159,7 +159,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
           <select
             value={entry}
             onChange={(e) => setEntry(e.target.value as 'all' | EntryType)}
-            className="h-7 rounded-[4px] border border-border bg-bg px-1.5 text-[13px] text-text focus:border-accent focus:outline-none"
+            className="h-7 rounded-[6px] border border-border bg-bg px-1.5 text-[13px] text-text focus:border-accent focus:outline-none"
           >
             <option value="all">All entries</option>
             <option value="manual">Manual</option>
@@ -169,7 +169,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="ml-auto flex h-7 items-center gap-1.5 rounded-[4px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
+          className="ml-auto flex h-7 items-center gap-1.5 rounded-[6px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
         >
           <Plus size={14} strokeWidth={1.5} />
           New
@@ -186,7 +186,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
               const rows = shown.filter((a) => a.stage === stage)
               return (
                 <section key={stage} aria-label={stage} className="min-w-0 md:min-h-full">
-                  <h2 className="sticky top-0 z-10 flex h-8 items-center gap-2 border-b border-border bg-surface px-4 text-[12px] font-medium uppercase tracking-wide">
+                  <h2 className="sticky top-0 z-10 flex h-8 items-center gap-2 border-b border-border bg-surface px-4 text-[13px] font-medium">
                     <span className={STAGE_TEXT[stage]}>{stage}</span>
                     <span className="num font-normal text-muted">{rows.length}</span>
                   </h2>
@@ -367,7 +367,7 @@ function ApplicationForm({
           <button
             type="button"
             onClick={() => setDraft((d) => ({ ...d, stage: 'Closed', closed_reason: 'Not relevant' }))}
-            className="h-7 self-start rounded-[4px] border border-border px-2 text-muted hover:border-danger/50 hover:text-danger"
+            className="h-7 self-start rounded-[6px] border border-border px-2 text-muted hover:border-danger/50 hover:text-danger"
           >
             Not relevant
           </button>
@@ -611,11 +611,11 @@ function ApplicationForm({
           <button
             type="submit"
             disabled={busy}
-            className="h-7 rounded-[4px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
+            className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
           >
             {app ? 'Save' : 'Add application'}
           </button>
-          <button type="button" onClick={onClose} className="h-7 rounded-[4px] px-2 text-muted hover:text-text">
+          <button type="button" onClick={onClose} className="h-7 rounded-[6px] px-2 text-muted hover:text-text">
             Cancel
           </button>
           {onDelete &&
@@ -624,7 +624,7 @@ function ApplicationForm({
                 type="button"
                 disabled={busy}
                 onClick={() => run(onDelete)}
-                className="ml-auto h-7 rounded-[4px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
+                className="ml-auto h-7 rounded-[6px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
               >
                 Confirm delete
               </button>
@@ -644,7 +644,7 @@ function ApplicationForm({
 }
 
 const INPUT =
-  'h-7 w-full rounded-[4px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
+  'h-7 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
 
 function Field({ label, children }: { label: string; children: (id: string) => React.ReactNode }) {
   const id = useId()

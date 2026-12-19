@@ -91,7 +91,7 @@ export function AppAnalytics({ apps, today }: { apps: Application[]; today: stri
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section aria-label={title} className="min-w-0 border-b border-border">
-      <h2 className="flex h-9 items-center px-4 text-[12px] font-medium uppercase tracking-wide text-muted md:px-6">{title}</h2>
+      <h2 className="flex h-9 items-center px-4 text-[13px] font-medium text-muted md:px-6">{title}</h2>
       {children}
     </section>
   )

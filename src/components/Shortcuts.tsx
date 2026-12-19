@@ -127,7 +127,7 @@ function HelpDialog({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-[4px] p-1 text-muted hover:bg-surface-hover hover:text-text"
+            className="rounded-[6px] p-1 text-muted hover:bg-surface-hover hover:text-text"
           >
             <X size={16} strokeWidth={1.5} />
           </button>
@@ -135,7 +135,7 @@ function HelpDialog({ onClose }: { onClose: () => void }) {
         <div className="grid gap-x-6 px-4 py-2 sm:grid-cols-2">
           {GROUPS.map((g) => (
             <section key={g.title} className="py-2">
-              <h3 className="mb-1 text-[12px] font-medium uppercase tracking-wide text-muted">{g.title}</h3>
+              <h3 className="mb-1 text-[13px] font-medium text-muted">{g.title}</h3>
               <dl className="text-[13px]">
                 {g.keys.map(([k, label]) => (
                   <div key={k} className="flex h-7 items-center justify-between gap-3">

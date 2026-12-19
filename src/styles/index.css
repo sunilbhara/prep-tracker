@@ -50,8 +50,8 @@
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  --radius-ctl: 4px;
-  --radius-panel: 6px;
+  --radius-ctl: 6px;
+  --radius-panel: 10px;
 
   --text-body: 14px;
   --text-table: 13px;

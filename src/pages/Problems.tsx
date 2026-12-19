@@ -192,7 +192,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search"
             aria-label="Search problems"
-            className="h-7 w-56 rounded-[4px] border border-border bg-bg pl-7 pr-7 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
+            className="h-7 w-56 rounded-[6px] border border-border bg-bg pl-7 pr-7 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
           />
           <kbd className="absolute right-1.5">/</kbd>
         </label>
@@ -251,7 +251,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
           aria-pressed={pinned}
           aria-label={pinned ? 'Pinned' : 'Pin filters'}
           title={pinned ? 'Filters open like this next time. Click to unpin.' : 'Open the page with these filters next time'}
-          className={`inline-flex h-7 items-center gap-1.5 rounded-[4px] border px-2 text-[13px] focus:border-accent focus:outline-none ${
+          className={`inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2 text-[13px] focus:border-accent focus:outline-none ${
             pinned ? 'border-accent text-accent' : 'border-border text-muted hover:text-text'
           }`}
         >
@@ -441,7 +441,7 @@ function SidePanel({
                 type="button"
                 disabled={busy}
                 onClick={() => act(() => onLog(p.id, o))}
-                className="h-7 rounded-[4px] border border-border px-2 capitalize text-muted hover:border-accent hover:text-text disabled:opacity-50"
+                className="h-7 rounded-[6px] border border-border px-2 capitalize text-muted hover:border-accent hover:text-text disabled:opacity-50"
               >
                 {o}
               </button>

@@ -163,9 +163,8 @@ export function Layout() {
 
 export function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <header className="section-header flex min-h-16 flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-3 md:px-6">
-      <span aria-hidden className="-mr-1 h-6 w-1.5 rounded-full bg-[var(--c-section,var(--c-accent))]" />
-      <h1 className="text-[24px] font-semibold leading-8 tracking-[-0.01em]">{title}</h1>
+    <header className="flex min-h-16 flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-border px-4 pb-3 pt-5 md:px-6">
+      <h1 className="text-[26px] font-semibold leading-8 tracking-[-0.02em]">{title}</h1>
       {children}
     </header>
   )

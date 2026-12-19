@@ -3,7 +3,7 @@ import { Plus } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/Layout'
-import { Monogram } from '../components/Monogram'
+import { CompanyLogo } from '../components/CompanyLogo'
 import { Panel } from '../components/Panel'
 import { AppAnalytics } from '../components/AppAnalytics'
 import {
@@ -217,7 +217,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
                           }`}
                         >
                           <span className="mb-1.5 flex items-center gap-2">
-                            <Monogram name={a.company} />
+                            <CompanyLogo name={a.company} />
                             <span className={`min-w-0 flex-1 truncate text-[14px] font-medium ${stage === 'Closed' ? 'text-muted' : ''}`}>
                               {a.company}
                             </span>

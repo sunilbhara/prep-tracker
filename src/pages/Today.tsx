@@ -1,9 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { Flame, Undo2 } from 'lucide-react'
+import { Undo2 } from 'lucide-react'
 import { SiteLinks } from '../components/SiteLinks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PageHeader } from '../components/Layout'
-import { Momentum } from '../components/Momentum'
+import { Consistency } from '../components/Consistency'
 import { DifficultyText, IntervalLadder, OutcomeText } from '../components/Text'
 import {
   isPrePlan,
@@ -88,7 +88,7 @@ export function Today() {
       onUndo={(problemId, attemptId) => undo.mutate({ problemId, attemptId })}
       onPrep={(itemId, done) => prep.mutate({ itemId, done })}
       onLightDay={(light) => dayType.mutate({ date: plan.data.date, type: light ? 'light' : 'normal' })}
-      momentum={<Momentum topics={[...plan.data.solve, ...plan.data.revise].map((p) => p.topic)} />}
+      momentum={<Consistency today={plan.data.date} streak={plan.data.streak} />}
     />
   )
 }
@@ -184,15 +184,10 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
   return (
     <div className="mx-auto flex max-w-[960px] flex-col">
       <PageHeader title="Today">
-        <span className="num text-muted">{formatDay(plan.date)}</span>
-        <span className="num text-muted">
-          W{plan.plan_week} · Day {plan.plan_day}
+        <span className="text-[14px] text-muted">
+          {formatDay(plan.date)}, week {plan.plan_week} day {plan.plan_day}
         </span>
         <span className="ml-auto flex items-center gap-4">
-          <span className="inline-flex items-center gap-1.5 text-[13px] text-muted">
-            <Flame size={14} strokeWidth={1.5} className="text-accent" />
-            Streak <span className="num font-medium text-accent">{plan.streak}</span>
-          </span>
           {plan.day_type !== 'off' && (
             <label className="flex cursor-pointer select-none items-center gap-2 text-[13px] text-muted">
               <input

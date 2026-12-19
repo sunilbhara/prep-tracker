@@ -19,7 +19,7 @@ function setup(over: Partial<TodayViewProps> = {}) {
 describe('TodayView', () => {
   it('renders header, sections and stats from the engine plan', () => {
     setup()
-    expect(screen.getByText('W1 · Day 2')).toBeInTheDocument()
+    expect(screen.getByText(/week 1 day 2/)).toBeInTheDocument()
     for (const h of ['Solve', 'Revise', 'Tonight']) expect(screen.getByRole('region', { name: new RegExp(h) })).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: /Catch-up/ })).not.toBeInTheDocument()
     expect(screen.getByText('Heaps, Greedy and backlog done')).toBeInTheDocument()

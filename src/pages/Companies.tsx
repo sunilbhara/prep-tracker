@@ -1,7 +1,7 @@
 import { ExternalLink, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { PageHeader } from '../components/Layout'
-import { Monogram } from '../components/Monogram'
+import { CompanyLogo } from '../components/CompanyLogo'
 import { Select } from '../components/Panel'
 import {
   type Application,
@@ -127,7 +127,7 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
         <ul className="no-scrollbar flex gap-2 overflow-x-auto text-[13px] md:flex-wrap">
           {picks.map((p) => (
             <li key={p.id} className="flex shrink-0 items-center gap-2 rounded-[10px] border border-border bg-surface px-3 py-2">
-              <Monogram name={p.name} size={24} />
+              <CompanyLogo name={p.name} size={24} />
               <CareersLink row={p} />
               <span className="ml-1.5 text-[12px] text-muted">{p.category}</span>
             </li>
@@ -193,7 +193,7 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
                 <tr key={r.id} className={`border-b border-border hover:bg-surface-hover ${r.excluded ? 'text-muted' : ''}`}>
                   <td className="h-12 px-4 md:pl-6">
                     <span className="mr-2 inline-block align-middle">
-                      <Monogram name={r.name} size={24} />
+                      <CompanyLogo name={r.name} size={24} />
                     </span>
                     <CareersLink row={r} />
                     {r.remote_friendly && <span className="ml-1.5 text-[12px] text-info">Remote</span>}

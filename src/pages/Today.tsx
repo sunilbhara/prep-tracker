@@ -213,7 +213,10 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
           <div className="min-w-0">
             {plan.checkpoint ? (
               <>
-                <p className="text-[22px] font-semibold leading-7">{plan.checkpoint.title}</p>
+                <p className="text-[22px] font-semibold leading-7">
+                  <span className="text-muted">Goal: </span>
+                  {plan.checkpoint.title}
+                </p>
                 <p className="text-[13px] text-muted">
                   <span className="num text-accent">{plan.checkpoint.days_left}</span> days left, due{' '}
                   <span className="num">{formatShort(plan.checkpoint.due_on)}</span>

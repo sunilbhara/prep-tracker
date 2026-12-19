@@ -135,3 +135,12 @@ kbd {
 .topic-bar {
   box-shadow: inset 3px 0 0 oklch(calc(var(--topic-l) - 0.15) calc(var(--topic-c) + 0.03) var(--th, 200) / 0.8);
 }
+
+/* Solved problems: a faint green row, a little stronger under the pointer or cursor. Unlayered, so it wins over hover utilities. */
+.row-done {
+  background-color: color-mix(in srgb, var(--c-success) 16%, var(--c-bg));
+}
+.row-done:hover,
+.row-done[aria-selected='true'] {
+  background-color: color-mix(in srgb, var(--c-success) 25%, var(--c-bg));
+}

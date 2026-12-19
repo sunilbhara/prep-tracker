@@ -294,7 +294,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
                     aria-selected={active}
                     className={`h-9 cursor-pointer border-b border-border transition-colors duration-150 ${
                       active ? 'bg-surface-hover' : 'hover:bg-surface-hover'
-                    } ${openId === p.id ? 'shadow-[inset_2px_0_0_var(--c-accent)]' : ''}`}
+                    } ${openId === p.id ? 'shadow-[inset_2px_0_0_var(--c-accent)]' : ''} ${p.status === 'done' ? 'row-done' : ''}`}
                   >
                     <td className="num topic-bar px-3 text-right text-muted" style={tint}>
                       {i + 1}

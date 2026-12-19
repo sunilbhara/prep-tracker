@@ -57,7 +57,7 @@ export interface ResumesViewProps {
 export function resumeUsage(apps: Application[]) {
   const m = new Map<string, { sent: number; interviews: number }>()
   for (const a of apps) {
-    if (!a.resume_id || a.stage === 'Shortlisted') continue
+    if (!a.resume_id || a.stage === 'Shortlisted' || a.closed_reason === 'Not relevant') continue
     const u = m.get(a.resume_id) ?? { sent: 0, interviews: 0 }
     u.sent += 1
     if (a.interview_on || a.offer_on || a.stage === 'Interviewing' || a.stage === 'Offer') u.interviews += 1

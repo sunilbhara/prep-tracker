@@ -82,7 +82,7 @@ export function app(company: string, extra: Partial<Application> = {}): Applicat
     id: `app${pn}`, company, role: 'SDE 2', source: null, contact: null, stage: 'Applied',
     applied_on: '2026-12-01', next_step: null, next_step_on: null, notes: null,
     entry_type: 'manual', job_url: null, location: null, match_score: null, match_notes: null, referral: false,
-    resume_version: null, oa_on: null, interview_on: null, offer_on: null, closed_on: null, closed_reason: null,
+    resume_version: null, oa_on: null, interview_on: null, offer_on: null, closed_on: null, closed_reason: null, relevance_note: null,
     company_id: null, resume_id: null, ...extra,
   }
 }

@@ -98,6 +98,20 @@ describe('Applications', () => {
     expect(draft).not.toHaveProperty('oa_on')
   })
 
+  it('marks a job not relevant only with a reason', async () => {
+    const { user, onSave } = setup()
+    await user.click(screen.getByText('Globex'))
+    await user.click(screen.getByRole('button', { name: 'Not relevant' }))
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Say why this job is not relevant.')
+    expect(onSave).not.toHaveBeenCalled()
+    await user.type(screen.getByLabelText('Why not relevant'), 'Asks 4+ years')
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+    expect(onSave.mock.calls[0][1]).toMatchObject({
+      stage: 'Closed', closed_reason: 'Not relevant', relevance_note: 'Asks 4+ years',
+    })
+  })
+
   it('switches to analytics', async () => {
     const { user } = setup([
       app('A', { stage: 'Interviewing', applied_on: '2026-12-01', interview_on: '2026-12-05' }),

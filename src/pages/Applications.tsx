@@ -48,6 +48,7 @@ const EMPTY: ApplicationDraft = {
   referral: false,
   resume_version: null,
   closed_reason: null,
+  relevance_note: null,
   company_id: null,
   resume_id: null,
 }
@@ -298,6 +299,7 @@ function ApplicationForm({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const notRelevant = draft.stage === 'Closed' && draft.closed_reason === 'Not relevant'
 
   const set = <K extends keyof ApplicationDraft>(k: K, v: ApplicationDraft[K]) => setDraft((d) => ({ ...d, [k]: v }))
 
@@ -318,6 +320,10 @@ function ApplicationForm({
       setError('Company is required.')
       return
     }
+    if (notRelevant && !draft.relevance_note?.trim()) {
+      setError('Say why this job is not relevant.')
+      return
+    }
     const out: ApplicationDraft = {
       ...draft,
       company: draft.company.trim(),
@@ -331,6 +337,7 @@ function ApplicationForm({
       match_notes: clean(draft.match_notes ?? ''),
       resume_version: clean(draft.resume_version ?? ''),
       closed_reason: draft.stage === 'Closed' ? draft.closed_reason : null,
+      relevance_note: notRelevant ? clean(draft.relevance_note ?? '') : null,
       applied_on: draft.stage === 'Shortlisted' ? null : draft.applied_on || null,
       next_step_on: draft.next_step_on || null,
     }
@@ -340,6 +347,30 @@ function ApplicationForm({
   return (
     <Panel label="Application" title={app ? app.company : 'New application'} onClose={onClose}>
       <form onSubmit={submit} className="flex flex-col gap-3 px-4 py-3 text-[13px]">
+        {app && !notRelevant && (
+          <button
+            type="button"
+            onClick={() => setDraft((d) => ({ ...d, stage: 'Closed', closed_reason: 'Not relevant' }))}
+            className="h-7 self-start rounded-[4px] border border-border px-2 text-muted hover:border-danger/50 hover:text-danger"
+          >
+            Not relevant
+          </button>
+        )}
+        {notRelevant && (
+          <Field label="Why not relevant">
+            {(id) => (
+              <textarea
+                id={id}
+                autoFocus
+                rows={3}
+                value={draft.relevance_note ?? ''}
+                onChange={(e) => set('relevance_note', e.target.value)}
+                placeholder="What does not match your profile. The job scan learns from this."
+                className={`${INPUT} h-auto resize-y py-1.5`}
+              />
+            )}
+          </Field>
+        )}
         <Field label="Company">
           {(id) => (
             <input

@@ -30,7 +30,7 @@ export function companyRows(companies: Company[], apps: Application[]): CompanyR
   const stats = new Map<string, Omit<CompanyRow, keyof Company>>()
   for (const a of apps) {
     const c = (a.company_id && byId.get(a.company_id)) || byName.get(a.company.trim().toLowerCase())
-    if (!c || a.stage === 'Shortlisted') continue
+    if (!c || a.stage === 'Shortlisted' || a.closed_reason === 'Not relevant') continue
     const s = stats.get(c.id) ?? { applied: 0, interviews: 0, rejected: 0, offers: 0, active: 0, lastApplied: null }
     s.applied += 1
     if (a.interview_on || a.offer_on || a.stage === 'Interviewing' || a.stage === 'Offer') s.interviews += 1

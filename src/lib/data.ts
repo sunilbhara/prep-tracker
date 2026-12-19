@@ -232,7 +232,7 @@ export const STAGES = ['Shortlisted', 'Applied', 'OA', 'Interviewing', 'Offer', 
 export type Stage = (typeof STAGES)[number]
 export const ENTRY_TYPES = ['manual', 'automated'] as const
 export type EntryType = (typeof ENTRY_TYPES)[number]
-export const CLOSED_REASONS = ['Rejected', 'No response', 'Withdrawn', 'Declined offer', 'Accepted offer'] as const
+export const CLOSED_REASONS = ['Rejected', 'No response', 'Withdrawn', 'Declined offer', 'Accepted offer', 'Not relevant'] as const
 export type ClosedReason = (typeof CLOSED_REASONS)[number]
 
 export interface Application {
@@ -258,6 +258,8 @@ export interface Application {
   offer_on: string | null
   closed_on: string | null
   closed_reason: ClosedReason | null
+  /** Why the owner marked it Not relevant; the job scan reads it */
+  relevance_note: string | null
   company_id: string | null
   resume_id: string | null
 }
@@ -274,7 +276,7 @@ export function useApplications() {
         await supabase
           .from('applications')
           .select(
-            'id, company, role, source, contact, stage, applied_on, next_step, next_step_on, notes, entry_type, job_url, location, match_score, match_notes, referral, resume_version, oa_on, interview_on, offer_on, closed_on, closed_reason, company_id, resume_id',
+            'id, company, role, source, contact, stage, applied_on, next_step, next_step_on, notes, entry_type, job_url, location, match_score, match_notes, referral, resume_version, oa_on, interview_on, offer_on, closed_on, closed_reason, relevance_note, company_id, resume_id',
           )
           .order('next_step_on', { ascending: true, nullsFirst: false })
           .order('created_at', { ascending: false })

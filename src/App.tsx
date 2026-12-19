@@ -1,3 +1,4 @@
+import { MessagesPage } from './pages/Messages'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MotionConfig } from 'framer-motion'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
@@ -25,6 +26,7 @@ export const routes = [
       { path: '/prep', element: <PrepPage /> },
       { path: '/applications', element: <ApplicationsPage /> },
       { path: '/progress', element: <Progress /> },
+      { path: '/messages', element: <MessagesPage /> },
       { path: '/companies', element: <CompaniesPage /> },
       { path: '/resumes', element: <ResumesPage /> },
       { path: '/plan', element: <PlanPage /> },

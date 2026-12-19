@@ -1,6 +1,7 @@
 import { AnimatePresence } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/Layout'
 import { Panel } from '../components/Panel'
 import { AppAnalytics } from '../components/AppAnalytics'
@@ -346,7 +347,22 @@ function ApplicationForm({
 
   return (
     <Panel label="Application" title={app ? app.company : 'New application'} onClose={onClose}>
-      <form onSubmit={submit} className="flex flex-col gap-3 px-4 py-3 text-[13px]">
+      <form onSubmit={submit} className="@container flex flex-col gap-3 px-4 py-3 text-[13px]">
+        {app && (
+          <div className="flex flex-wrap items-center gap-3">
+            {app.job_url && /^https?:\/\//.test(app.job_url) && (
+              <a href={app.job_url} target="_blank" rel="noreferrer" className="text-info hover:underline">
+                Open job
+              </a>
+            )}
+            <Link
+              to={`/messages?${new URLSearchParams({ company: app.company, role: app.role ?? '', job: app.job_url ?? '' })}`}
+              className="text-info hover:underline"
+            >
+              Draft a message
+            </Link>
+          </div>
+        )}
         {app && !notRelevant && (
           <button
             type="button"
@@ -371,6 +387,8 @@ function ApplicationForm({
             )}
           </Field>
         )}
+        <div className="grid items-start gap-3 @2xl:grid-cols-2 @2xl:gap-6">
+        <div className="flex min-w-0 flex-col gap-3">
         <Field label="Company">
           {(id) => (
             <input
@@ -528,17 +546,6 @@ function ApplicationForm({
             )}
           </Field>
         </div>
-        <Field label="Why it matches">
-          {(id) => (
-            <textarea
-              id={id}
-              rows={2}
-              value={draft.match_notes ?? ''}
-              onChange={(e) => set('match_notes', e.target.value)}
-              className={`${INPUT} h-auto resize-y py-1.5`}
-            />
-          )}
-        </Field>
         <label className="flex items-center gap-2">
           <input
             type="checkbox"
@@ -567,17 +574,32 @@ function ApplicationForm({
             )}
           </Field>
         )}
+        </div>
+        <div className="flex min-w-0 flex-col gap-3">
+        <Field label="Why it matches">
+          {(id) => (
+            <textarea
+              id={id}
+              rows={3}
+              value={draft.match_notes ?? ''}
+              onChange={(e) => set('match_notes', e.target.value)}
+              className={`${INPUT} field-sizing-content h-auto max-h-[60vh] min-h-20 resize-y py-1.5 leading-relaxed`}
+            />
+          )}
+        </Field>
         <Field label="Notes">
           {(id) => (
             <textarea
               id={id}
-              rows={4}
+              rows={8}
               value={draft.notes ?? ''}
               onChange={(e) => set('notes', e.target.value)}
-              className={`${INPUT} h-auto resize-y py-1.5`}
+              className={`${INPUT} field-sizing-content h-auto max-h-[60vh] min-h-20 resize-y py-1.5 leading-relaxed`}
             />
           )}
         </Field>
+        </div>
+        </div>
 
         {error && (
           <p role="alert" className="text-danger">

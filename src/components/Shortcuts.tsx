@@ -10,6 +10,7 @@ export const GO: Record<string, { to: string; label: string }> = {
   p: { to: '/problems', label: 'Problems' },
   r: { to: '/prep', label: 'Prep' },
   a: { to: '/applications', label: 'Applications' },
+  s: { to: '/messages', label: 'Messages' },
   c: { to: '/companies', label: 'Companies' },
   v: { to: '/resumes', label: 'Resumes' },
   g: { to: '/progress', label: 'Progress' },

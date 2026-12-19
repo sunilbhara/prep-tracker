@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { Maximize2, Minimize2, X } from 'lucide-react'
+import { useState } from 'react'
 import { slow } from '../lib/motion'
 
 /** Right-hand detail panel: slides in from the right on desktop, full screen on mobile. */
@@ -17,6 +18,11 @@ export function Panel({
   children: React.ReactNode
 }) {
   const reduce = useReducedMotion()
+  const [wide, setWide] = useState(() => localStorage.getItem('panel-wide') === '1')
+  const toggleWide = () => {
+    localStorage.setItem('panel-wide', wide ? '0' : '1')
+    setWide(!wide)
+  }
   return (
     <motion.aside
       initial={reduce ? { opacity: 0 } : { x: 24, opacity: 0 }}
@@ -24,13 +30,24 @@ export function Panel({
       exit={reduce ? { opacity: 0 } : { x: 24, opacity: 0 }}
       transition={slow}
       aria-label={label}
-      className="fixed inset-0 z-30 flex flex-col overflow-y-auto bg-surface md:static md:inset-auto md:z-auto md:w-[380px] md:shrink-0 md:border-l md:border-border"
+      className={`fixed inset-0 z-30 flex flex-col overflow-y-auto bg-surface md:border-l md:border-border ${
+        wide ? 'md:left-auto md:w-[min(900px,92vw)] md:shadow-2xl' : 'md:static md:inset-auto md:z-auto md:w-[380px] md:shrink-0'
+      }`}
     >
       <div className="flex items-start gap-2 border-b border-border px-4 py-3">
         <div className="min-w-0 flex-1">
           <h2 className="font-semibold leading-snug">{title}</h2>
           {meta && <div className="mt-0.5 flex flex-wrap gap-x-3 text-[13px] text-muted">{meta}</div>}
         </div>
+        <button
+          type="button"
+          onClick={toggleWide}
+          aria-label={wide ? 'Shrink panel' : 'Expand panel'}
+          title={wide ? 'Shrink panel' : 'Expand panel'}
+          className="hidden rounded-[4px] p-1 text-muted hover:bg-surface-hover hover:text-text md:block"
+        >
+          {wide ? <Minimize2 size={16} strokeWidth={1.5} /> : <Maximize2 size={16} strokeWidth={1.5} />}
+        </button>
         <button
           type="button"
           onClick={onClose}

@@ -128,9 +128,9 @@ export function useSaveNote() {
   })
 }
 
-export type ProblemLinks = Partial<Pick<Problem, 'leetcode_url' | 'gfg_url'>>
+export type ProblemLinks = Partial<Pick<Problem, 'leetcode_url' | 'gfg_url' | 'tuf_url'>>
 
-/** Set or clear a problem's LeetCode and GFG links. */
+/** Set or clear a problem's LeetCode, GFG and TUF links. */
 export function useSaveProblemLinks() {
   const qc = useQueryClient()
   return useMutation({
@@ -139,6 +139,71 @@ export function useSaveProblemLinks() {
       qc.setQueryData<Problem[]>(problemsKey, (list) => list?.map((p) => (p.id === v.id ? { ...p, ...v.links } : p)))
       qc.invalidateQueries({ queryKey: planKey })
     },
+  })
+}
+
+/** Mark any problem done (or log a revision), planned today or not. The server dates it. */
+export function useLogProblem() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (v: { id: string; outcome: Attempt['outcome'] }) => {
+      const { error } = await supabase.rpc('log_outcome', { p_problem_id: v.id, p_outcome: v.outcome, p_date: devDate() })
+      if (error) throw new Error(error.message)
+    },
+    onSuccess: () => Promise.all([problemsKey, ['attempts'], planKey].map((queryKey) => qc.invalidateQueries({ queryKey }))),
+  })
+}
+
+export function useUndoLog() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (attemptId: string) => {
+      const { error } = await supabase.rpc('undo_attempt', { p_attempt_id: attemptId })
+      if (error) throw new Error(error.message)
+    },
+    onSuccess: () => Promise.all([problemsKey, ['attempts'], planKey].map((queryKey) => qc.invalidateQueries({ queryKey }))),
+  })
+}
+
+// ------------------------------------------------------------------ solutions
+
+export interface Solution {
+  id: string
+  language: string
+  code: string
+  revision_note: string | null
+  created_at: string
+}
+
+export function useSolutions(problemId: string) {
+  return useQuery({
+    queryKey: ['solutions', problemId],
+    queryFn: async () =>
+      unwrap(
+        await supabase
+          .from('solutions')
+          .select('id, language, code, revision_note, created_at')
+          .eq('problem_id', problemId)
+          .order('created_at', { ascending: false })
+          .returns<Solution[]>(),
+      ),
+  })
+}
+
+export function useAddSolution() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (v: { problemId: string; code: string; language: string }) =>
+      unwrap(await supabase.from('solutions').insert({ problem_id: v.problemId, code: v.code, language: v.language }).select('id')),
+    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ['solutions', v.problemId] }),
+  })
+}
+
+export function useDeleteSolution() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (v: { id: string; problemId: string }) => deleteRow('solutions', v.id),
+    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ['solutions', v.problemId] }),
   })
 }
 
@@ -162,6 +227,9 @@ export interface Prep {
   confidence: Confidence | null
   notes: string | null
   body: Star
+  notes_url?: string | null
+  video_url?: string | null
+  github_url?: string | null
 }
 
 export const TRACKS = [
@@ -184,7 +252,7 @@ export function usePrepItems() {
       unwrap(
         await supabase
           .from('prep_items')
-          .select('id, track, title, planned_week, plan_order, status, done_on, confidence, notes, body')
+          .select('id, track, title, planned_week, plan_order, status, done_on, confidence, notes, body, notes_url, video_url, github_url')
           .order('planned_week', { ascending: true, nullsFirst: false })
           .order('plan_order', { ascending: true })
           .returns<Prep[]>(),
@@ -219,7 +287,7 @@ export function useTogglePrep() {
 export function useSavePrep() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: async (v: { id: string; patch: Partial<Pick<Prep, 'notes' | 'body' | 'confidence'>> }) =>
+    mutationFn: async (v: { id: string; patch: Partial<Pick<Prep, 'notes' | 'body' | 'confidence' | 'notes_url' | 'video_url' | 'github_url'>> }) =>
       patchRow('prep_items', v.id, v.patch),
     onSuccess: (_d, v) =>
       qc.setQueryData<Prep[]>(prepKey, (list) => list?.map((p) => (p.id === v.id ? { ...p, ...v.patch } : p))),
@@ -363,7 +431,7 @@ function patchRow(table: EditableTable, id: string, patch: object): Promise<stri
   return call<string>('patch_row', { p_table: table, p_id: id, p_patch: patch })
 }
 
-function deleteRow(table: 'applications' | 'resumes', id: string): Promise<string> {
+function deleteRow(table: 'applications' | 'resumes' | 'solutions', id: string): Promise<string> {
   return call<string>('delete_row', { p_table: table, p_id: id })
 }
 
@@ -516,6 +584,7 @@ export const TASKS = [
   { task: 'nudge', label: '9:30 PM nudge', when: '21:30', where: 'claude.ai', daily: true },
   { task: 'job_scan', label: 'Job scan', when: '07:00', where: 'Claude desktop', daily: true },
   { task: 'weekly_coach', label: 'Weekly coach', when: 'Sun 19:00', where: 'claude.ai', daily: false },
+  { task: 'solution_notes', label: 'Solution notes', when: 'Sun 18:00', where: 'Claude desktop', daily: false },
 ] as const
 export type TaskName = (typeof TASKS)[number]['task']
 

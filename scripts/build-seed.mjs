@@ -53,6 +53,9 @@ const C = {
 const linksPath = join(root, 'data', 'striver-links.json')
 const sheetLinks = existsSync(linksPath) ? JSON.parse(readFileSync(linksPath, 'utf8')) : {}
 
+// Question pages for rows the sheet links only to the sheet itself (matched against TUF's sitemap).
+const tufLinks = JSON.parse(readFileSync(join(root, 'data', 'tuf-links.json'), 'utf8'))
+
 const problems = []
 const byQ = new Map()
 let topic = ''
@@ -232,6 +235,8 @@ const weeks = Array.from({ length: 16 }, (_, i) => {
   }
 })
 
+for (const p of problems) if (p.tuf_url === TUF && tufLinks[p.source_key]) p.tuf_url = tufLinks[p.source_key]
+
 // ------------------------------------------------------------------ SQL
 const pick = (o, ks) => Object.fromEntries(ks.map((k) => [k, o[k]]))
 const data = {
@@ -266,7 +271,7 @@ begin
   on conflict (user_id, source_key) do update set
     step = excluded.step, topic = excluded.topic, title = excluded.title, difficulty = excluded.difficulty,
     leetcode_url = coalesce(excluded.leetcode_url, t.leetcode_url), gfg_url = coalesce(excluded.gfg_url, t.gfg_url),
-    tuf_url = excluded.tuf_url,
+    tuf_url = case when t.tuf_url is null or t.tuf_url like '%a2z%' then excluded.tuf_url else t.tuf_url end,
     pattern = coalesce(t.pattern, excluded.pattern), note = coalesce(t.note, excluded.note),
     is_theory = excluded.is_theory, dup_group = excluded.dup_group;
   get diagnostics n_problems = row_count;

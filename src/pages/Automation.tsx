@@ -80,7 +80,7 @@ function notDue(task: TaskName, d: string, data: AutomationData) {
     if (!first || d < first) return true
   }
   if (task === 'nightly_close') return d >= data.today // closes the day after
-  if (task === 'weekly_coach') return new Date(`${d}T00:00:00Z`).getUTCDay() !== 0
+  if (task === 'weekly_coach' || task === 'solution_notes') return new Date(`${d}T00:00:00Z`).getUTCDay() !== 0
   if (task === 'job_scan') return !data.scan_from || d < data.scan_from || d >= data.today // today: shown once it reports
   if (task === 'nudge') return d >= data.today // runs at 21:30
   return d > data.today

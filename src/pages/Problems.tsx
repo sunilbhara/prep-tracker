@@ -3,11 +3,12 @@ import { AnimatePresence } from 'framer-motion'
 import { Pin, PinOff, Search } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AutoSaveText, LinkFields } from '../components/AutoSave'
+import { Solutions } from '../components/Solutions'
 import { SiteLinks } from '../components/SiteLinks'
 import { PageHeader } from '../components/Layout'
 import { Panel, PanelHeading, Select } from '../components/Panel'
 import { ConfidenceText, DifficultyText, IntervalLadder, OutcomeText } from '../components/Text'
-import { fetchAttempts, stepName, todayIST, useProblems, useSaveNote, useSaveProblemLinks } from '../lib/data'
+import { fetchAttempts, stepName, todayIST, useLogProblem, useProblems, useSaveNote, useUndoLog, useSaveProblemLinks } from '../lib/data'
 import type { ProblemLinks } from '../lib/data'
 import { loadPinnedFilters, savePinnedFilters } from '../lib/pinnedFilters'
 import { formatShort } from '../lib/plan'
@@ -40,6 +41,8 @@ export function Problems() {
   const problems = useProblems()
   const saveNote = useSaveNote()
   const saveLinks = useSaveProblemLinks()
+  const log = useLogProblem()
+  const undo = useUndoLog()
 
   if (problems.isPending || problems.isError) {
     return (
@@ -66,6 +69,9 @@ export function Problems() {
       loadAttempts={fetchAttempts}
       onSaveNote={(id, note) => saveNote.mutateAsync({ id, note })}
       onSaveLinks={(id, links) => saveLinks.mutateAsync({ id, links })}
+      onLog={(id, outcome) => log.mutateAsync({ id, outcome })}
+      onUndo={(attemptId) => undo.mutateAsync(attemptId)}
+      renderSolutions={(id) => <Solutions key={id} problemId={id} />}
     />
   )
 }
@@ -78,9 +84,12 @@ export interface ProblemsViewProps {
   loadAttempts: (problemId: string) => Promise<Attempt[]>
   onSaveNote: (problemId: string, note: string) => Promise<unknown>
   onSaveLinks?: (problemId: string, links: ProblemLinks) => Promise<unknown>
+  onLog?: (problemId: string, outcome: Attempt['outcome']) => Promise<unknown>
+  onUndo?: (attemptId: string) => Promise<unknown>
+  renderSolutions?: (problemId: string) => React.ReactNode
 }
 
-export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSaveLinks }: ProblemsViewProps) {
+export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSaveLinks, onLog, onUndo, renderSolutions }: ProblemsViewProps) {
   const [initial] = useState(loadPinnedFilters)
   const [q, setQ] = useState('')
   const [step, setStep] = useState(initial?.step ?? 'all')
@@ -339,6 +348,9 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
               loadAttempts={loadAttempts}
               onSaveNote={onSaveNote}
               onSaveLinks={onSaveLinks}
+              onLog={onLog}
+              onUndo={onUndo}
+              renderSolutions={renderSolutions}
               onClose={() => setOpenId(null)}
             />
           )}
@@ -358,10 +370,26 @@ function SidePanel({
   loadAttempts,
   onSaveNote,
   onSaveLinks,
+  onLog,
+  onUndo,
+  renderSolutions,
   onClose,
-}: Pick<ProblemsViewProps, 'today' | 'loadAttempts' | 'onSaveNote' | 'onSaveLinks'> & { problem: Problem; onClose: () => void }) {
+}: Pick<ProblemsViewProps, 'today' | 'loadAttempts' | 'onSaveNote' | 'onSaveLinks' | 'onLog' | 'onUndo' | 'renderSolutions'> & { problem: Problem; onClose: () => void }) {
   const ds = dueState(p, today)
   const attempts = useQuery({ queryKey: ['attempts', p.id], queryFn: () => loadAttempts(p.id) })
+  const [busy, setBusy] = useState(false)
+  const [logError, setLogError] = useState<string | null>(null)
+  const latest = attempts.data?.[attempts.data.length - 1]
+  const act = async (fn: () => Promise<unknown>) => {
+    setBusy(true)
+    setLogError(null)
+    try {
+      await fn()
+    } catch (e) {
+      setLogError(e instanceof Error ? e.message : String(e))
+    }
+    setBusy(false)
+  }
   return (
     <Panel
       label="Problem details"
@@ -403,6 +431,31 @@ function SidePanel({
         <dd className="num">{p.planned_week ? `W${p.planned_week}` : '—'}</dd>
       </dl>
 
+      {onLog && (
+        <section className="border-b border-border px-4 py-3">
+          <PanelHeading>{p.status === 'done' ? 'Log a revision' : 'Mark done today'}</PanelHeading>
+          <div className="flex flex-wrap items-center gap-2 text-[13px]">
+            {(['clean', 'struggled', 'failed'] as const).map((o) => (
+              <button
+                key={o}
+                type="button"
+                disabled={busy}
+                onClick={() => act(() => onLog(p.id, o))}
+                className="h-7 rounded-[4px] border border-border px-2 capitalize text-muted hover:border-accent hover:text-text disabled:opacity-50"
+              >
+                {o}
+              </button>
+            ))}
+            {onUndo && latest && (
+              <button type="button" disabled={busy} onClick={() => act(() => onUndo(latest.id))} className="ml-auto h-7 px-2 text-muted hover:text-danger">
+                Undo last
+              </button>
+            )}
+          </div>
+          {logError && <p role="alert" className="mt-1 text-[13px] text-danger">{logError}</p>}
+        </section>
+      )}
+
       <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-border px-4 py-3 text-[13px]">
         <SiteLinks links={p} size={18} />
         {!p.leetcode_url && !p.gfg_url && !p.tuf_url && <span className="text-muted">No links</span>}
@@ -416,6 +469,7 @@ function SidePanel({
             fields={[
               { key: 'leetcode_url', label: 'LeetCode', initial: p.leetcode_url ?? '', placeholder: 'https://leetcode.com/problems/...' },
               { key: 'gfg_url', label: 'GFG', initial: p.gfg_url ?? '', placeholder: 'https://www.geeksforgeeks.org/problems/...' },
+              { key: 'tuf_url', label: 'TUF', initial: p.tuf_url ?? '', placeholder: 'https://takeuforward.org/...' },
             ]}
             onSave={(links) => onSaveLinks(p.id, links)}
           />
@@ -431,6 +485,8 @@ function SidePanel({
           placeholder="Key idea, edge cases, mistakes"
         />
       </section>
+
+      {renderSolutions?.(p.id)}
 
       <section className="px-4 py-3">
         <PanelHeading>Attempts</PanelHeading>

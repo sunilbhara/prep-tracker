@@ -1,7 +1,8 @@
 import { AnimatePresence } from 'framer-motion'
-import { Check } from 'lucide-react'
+import { BookOpen, Check, Code2, Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { AutoSaveText } from '../components/AutoSave'
+import { AutoSaveText, LinkFields } from '../components/AutoSave'
+import { Markdown } from '../components/Markdown'
 import { PageHeader } from '../components/Layout'
 import { Panel, PanelHeading, Select } from '../components/Panel'
 import { ConfidenceText } from '../components/Text'
@@ -67,7 +68,7 @@ export interface PrepViewProps {
   items: Prep[]
   today: string
   onToggle: (id: string, done: boolean) => void
-  onSave: (id: string, patch: Partial<Pick<Prep, 'notes' | 'body' | 'confidence'>>) => Promise<unknown>
+  onSave: (id: string, patch: Partial<Pick<Prep, 'notes' | 'body' | 'confidence' | 'notes_url' | 'video_url' | 'github_url'>>) => Promise<unknown>
 }
 
 type WeekState = 'this' | 'behind' | 'later' | 'done'
@@ -219,6 +220,7 @@ export function PrepView({ items, today, onToggle, onSave }: PrepViewProps) {
                           STAR {star}/4
                         </span>
                       )}
+                      <PrepLinks item={p} />
                       <WeekText item={p} state={ws} />
                     </li>
                   )
@@ -259,6 +261,61 @@ function DoneToggle({ item: p, onToggle }: { item: Prep; onToggle: PrepViewProps
     >
       {done && <Check size={12} strokeWidth={2} />}
     </button>
+  )
+}
+
+const RESOURCES = [
+  { key: 'notes_url', label: 'Notes', Icon: BookOpen },
+  { key: 'video_url', label: 'Video', Icon: Play },
+  { key: 'github_url', label: 'GitHub', Icon: Code2 },
+] as const
+
+function PrepLinks({ item: p, labels = false }: { item: Prep; labels?: boolean }) {
+  return RESOURCES.map(({ key, label, Icon }) => {
+    const href = p[key]
+    if (!href || !/^https?:\/\//i.test(href)) return null
+    return (
+      <a
+        key={key}
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        onClick={(e) => e.stopPropagation()}
+        aria-label={`${label}: ${p.title}`}
+        className="inline-flex shrink-0 items-center gap-1 text-muted hover:text-info"
+      >
+        <Icon size={14} strokeWidth={1.5} />
+        {labels && label}
+      </a>
+    )
+  })
+}
+
+/** Notes open as a preview; Edit switches to the Markdown text. */
+function Notes({ item: p, onSave }: { item: Prep; onSave: PrepViewProps['onSave'] }) {
+  const [editing, setEditing] = useState(!p.notes)
+  return (
+    <section className="border-b border-border px-4 py-3" aria-label="Revision notes">
+      {!!p.notes && (
+        <button type="button" onClick={() => setEditing(!editing)} className="float-right text-[12px] text-info hover:underline">
+          {editing ? 'Preview' : 'Edit'}
+        </button>
+      )}
+      {editing || !p.notes ? (
+        <AutoSaveText
+          label="Notes"
+          rows={12}
+          initial={p.notes ?? ''}
+          onSave={(notes) => onSave(p.id, { notes: notes || null })}
+          placeholder={hasStar(p) ? 'Follow-up questions to expect' : 'Markdown: # heading, - list, **bold**, ``` code'}
+        />
+      ) : (
+        <>
+          <PanelHeading>Notes</PanelHeading>
+          <Markdown text={p.notes} />
+        </>
+      )}
+    </section>
   )
 }
 
@@ -350,13 +407,21 @@ function PrepPanel({
         </section>
       )}
 
+      <Notes key={`notes:${p.id}`} item={p} onSave={onSave} />
+
       <section className="px-4 py-3">
-        <AutoSaveText
-          key={p.id}
-          label="Notes"
-          initial={p.notes ?? ''}
-          onSave={(notes) => onSave(p.id, { notes: notes || null })}
-          placeholder={hasStar(p) ? 'Follow-up questions to expect' : 'Links, key points, gaps to revisit'}
+        <PanelHeading>Resources</PanelHeading>
+        <div className="mb-2 flex gap-4 text-[13px] empty:hidden">
+          <PrepLinks item={p} labels />
+        </div>
+        <LinkFields
+          key={`links:${p.id}`}
+          fields={[
+            { key: 'notes_url', label: 'Notes link', initial: p.notes_url ?? '', placeholder: 'https://docs.google.com/...' },
+            { key: 'video_url', label: 'YouTube', initial: p.video_url ?? '', placeholder: 'https://youtube.com/...' },
+            { key: 'github_url', label: 'GitHub', initial: p.github_url ?? '', placeholder: 'https://github.com/...' },
+          ]}
+          onSave={(links) => onSave(p.id, links)}
         />
       </section>
     </Panel>

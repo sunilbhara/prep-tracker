@@ -14,3 +14,4 @@ supabase/.temp/
 # private build notes
 data/BUILD_BRIEF.md
 .playwright-mcp/
+.netlify/

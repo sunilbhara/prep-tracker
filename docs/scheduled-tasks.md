@@ -1,6 +1,6 @@
 # Scheduled tasks
 
-Five jobs keep Cadence running. Every one of them writes a row to the run log
+Six jobs keep Cadence running. Every one of them writes a row to the run log
 (`engine.log_run`), so the Automation page shows, day by day, whether it ran, skipped or failed.
 A day with no row is shown as **missing**: that is how you spot a task that silently did not run.
 
@@ -125,3 +125,8 @@ Overleaf has no API, and its git access needs a paid plan, so Claude works throu
   which creates a new project in your account.
 - **Review.** The new project's URL goes on the Resumes page as a draft. You open it, compare,
   download the PDF, and mark it Approved. Only approved resumes are used for applying.
+
+## Solution notes (Sunday 18:00, Claude desktop)
+
+Task `cadence-solution-notes` writes a short revision and pattern note for every solution saved on the
+Problems page in the last 8 days that has none yet. It logs `solution_notes`.

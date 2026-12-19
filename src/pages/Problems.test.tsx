@@ -112,8 +112,20 @@ describe('Problems', () => {
     expect(onSaveLinks).toHaveBeenCalledWith(p.id, {
       leetcode_url: p.leetcode_url ?? null,
       gfg_url: 'https://www.geeksforgeeks.org/problems/solve-the-sudoku',
+      tuf_url: p.tuf_url ?? null,
     })
     expect(await screen.findByText('Saved')).toBeInTheDocument()
+  })
+
+  it('marks any problem done from the side panel', async () => {
+    const onLog = vi.fn().mockResolvedValue(undefined)
+    const user = userEvent.setup()
+    renderWithQuery(
+      <ProblemsView problems={PROBLEM_ROWS} today="2026-12-08" loadAttempts={async () => []} onSaveNote={vi.fn()} onLog={onLog} />,
+    )
+    await user.click(screen.getByText('Sudoku Solver'))
+    await user.click(screen.getByRole('button', { name: 'clean' }))
+    expect(onLog).toHaveBeenCalledWith(PROBLEM_ROWS[3].id, 'clean')
   })
 
   it('refuses a link that is not a web address', async () => {

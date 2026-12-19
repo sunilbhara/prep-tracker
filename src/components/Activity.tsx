@@ -86,7 +86,7 @@ export function ActivityGrid({ entries, today, weeks = 16 }: { entries: Activity
   const start = gridStart(today, weeks)
   const columns = Array.from({ length: weeks }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)))
   const active = [...counts.keys()].filter((d) => d >= start && d <= today).length
-  const [hover, setHover] = useState<{ day: string; x: number; y: number } | null>(null)
+  const [hover, setHover] = useState<{ day: string; col: number; row: number } | null>(null)
 
   return (
     <div className="relative w-max" onMouseLeave={() => setHover(null)}>
@@ -115,8 +115,8 @@ export function ActivityGrid({ entries, today, weeks = 16 }: { entries: Activity
                   <span
                     key={d}
                     title={`${formatDay(d)}: ${describe(c)}`}
-                    onMouseEnter={() => !future && setHover({ day: d, x: w * (CELL + GAP), y: i * (CELL + GAP) })}
-                    onClick={() => !future && setHover({ day: d, x: w * (CELL + GAP), y: i * (CELL + GAP) })}
+                    onMouseEnter={() => !future && setHover({ day: d, col: w, row: i })}
+                    onClick={() => !future && setHover({ day: d, col: w, row: i })}
                     className={`rounded-[4px] transition-transform duration-150 ${
                       future ? 'opacity-0' : `${SHADES[level(total(c))]} hover:scale-125`
                     } ${d === today ? 'ring-2 ring-accent ring-offset-1 ring-offset-bg' : ''}`}
@@ -138,8 +138,14 @@ export function ActivityGrid({ entries, today, weeks = 16 }: { entries: Activity
       {hover && (
         <div
           role="status"
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-[8px] border border-border bg-surface px-2.5 py-1.5 text-[12px] shadow-lg"
-          style={{ left: 32 + hover.x + CELL / 2, top: 16 + hover.y - 6 }}
+          className={`pointer-events-none absolute z-20 whitespace-nowrap rounded-[8px] border border-border bg-surface px-2.5 py-1.5 text-[12px] shadow-lg ${
+            // keep it inside the calendar: open leftwards near the right edge, below the cell in the top rows
+            hover.col >= weeks - 4 ? '-translate-x-full' : hover.col < 3 ? '' : '-translate-x-1/2'
+          } ${hover.row < 2 ? '' : '-translate-y-full'}`}
+          style={{
+            left: 32 + hover.col * (CELL + GAP) + (hover.col >= weeks - 4 ? CELL : hover.col < 3 ? 0 : CELL / 2),
+            top: 16 + hover.row * (CELL + GAP) + (hover.row < 2 ? CELL + 6 : -6),
+          }}
         >
           <span className="font-medium">{formatDay(hover.day)}</span>
           <span className="block text-muted">{describe(counts.get(hover.day))}</span>

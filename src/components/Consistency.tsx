@@ -43,7 +43,7 @@ export function Consistency({ today, streak, comeback = false }: { today: string
             </dd>
           </div>
         </dl>
-        <div className="max-w-full overflow-x-auto pb-1">
+        <div className="max-w-full overflow-x-auto p-1 sm:shrink-0 sm:overflow-visible">
           {q.isError ? (
             <p className="text-[13px] text-danger">Could not load activity: {q.error.message}</p>
           ) : (

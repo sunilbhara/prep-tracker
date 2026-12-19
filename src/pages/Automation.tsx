@@ -87,10 +87,10 @@ function notDue(task: TaskName, d: string, data: AutomationData) {
 }
 
 const CELL: Record<Cell['state'], { icon: React.ReactNode; cls: string; label: string }> = {
-  ok: { icon: <Check size={14} strokeWidth={2} />, cls: 'text-success', label: 'ran' },
-  skipped: { icon: <Minus size={14} strokeWidth={2} />, cls: 'text-muted', label: 'ran, nothing to send' },
-  error: { icon: <X size={14} strokeWidth={2} />, cls: 'text-danger', label: 'failed' },
-  missing: { icon: <X size={14} strokeWidth={2} />, cls: 'text-warning', label: 'did not run' },
+  ok: { icon: <Check size={14} strokeWidth={2} />, cls: 'rounded-[6px] bg-success/15 text-success', label: 'ran' },
+  skipped: { icon: <Minus size={14} strokeWidth={2} />, cls: 'rounded-[6px] bg-border/60 text-muted', label: 'ran, nothing to send' },
+  error: { icon: <X size={14} strokeWidth={2} />, cls: 'rounded-[6px] bg-danger/15 text-danger', label: 'failed' },
+  missing: { icon: <X size={14} strokeWidth={2} />, cls: 'rounded-[6px] bg-warning/15 text-warning', label: 'did not run' },
   not_due: { icon: <span className="block h-1 w-1 rounded-full bg-border" />, cls: '', label: 'not due or not set up yet' },
 }
 
@@ -213,7 +213,7 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
                     type="button"
                     disabled={busy}
                     onClick={() => onDecide(s.id, true)}
-                    className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
+                    className="h-8 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
                   >
                     Accept
                   </button>
@@ -221,7 +221,7 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
                     type="button"
                     disabled={busy}
                     onClick={() => onDecide(s.id, false)}
-                    className="h-7 rounded-[6px] px-2 text-muted hover:text-text disabled:opacity-50"
+                    className="h-8 rounded-[6px] px-2 text-muted hover:text-text disabled:opacity-50"
                   >
                     Dismiss
                   </button>
@@ -374,7 +374,7 @@ function NumberField({
         onKeyDown={(e) => {
           if (e.key === 'Enter') e.currentTarget.blur()
         }}
-        className="num h-7 w-16 rounded-[6px] border border-border bg-surface px-2 text-[13px]"
+        className="num h-8 w-16 rounded-[6px] border border-border bg-surface px-2 text-[13px]"
       />
       {state !== 'idle' && (
         <span role="status" className={`ml-2 text-[12px] ${state === 'error' ? 'text-danger' : 'text-muted'}`}>

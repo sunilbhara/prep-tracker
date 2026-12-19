@@ -81,7 +81,7 @@ export function Select({
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`h-7 rounded-[6px] border bg-bg px-2 text-[13px] focus:border-accent focus:outline-none ${
+      className={`h-8 rounded-[6px] border bg-bg px-2 text-[13px] focus:border-accent focus:outline-none ${
         value === neutral ? 'border-border text-muted' : 'border-accent text-text'
       }`}
     >

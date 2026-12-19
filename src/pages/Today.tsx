@@ -499,7 +499,7 @@ function OutcomeButton({ label, k, cls, onClick }: { label: string; k: string; c
       type="button"
       tabIndex={-1}
       onClick={onClick}
-      className={`flex h-7 flex-1 items-center justify-center gap-1.5 rounded-[6px] border bg-surface px-2.5 text-[13px] font-medium transition-colors duration-150 sm:flex-none ${cls}`}
+      className={`flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[6px] border bg-surface px-2.5 text-[13px] font-medium transition-colors duration-150 sm:flex-none ${cls}`}
     >
       {label}
       <span className="num hidden text-[11px] font-normal opacity-60 sm:inline">{k}</span>

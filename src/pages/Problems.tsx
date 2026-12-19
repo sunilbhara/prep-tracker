@@ -1,3 +1,4 @@
+import { Bar } from '../components/Stats'
 import { useQuery } from '@tanstack/react-query'
 import { AnimatePresence } from 'framer-motion'
 import { Pin, PinOff, Search } from 'lucide-react'
@@ -183,6 +184,30 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
         </span>
       </PageHeader>
 
+      <div className="grid shrink-0 grid-cols-3 gap-3 border-b border-border px-4 py-3 md:px-6">
+        {(
+          [
+            ['Easy', 'bg-success'],
+            ['Medium', 'bg-warning'],
+            ['Hard', 'bg-danger'],
+          ] as const
+        ).map(([level, color]) => {
+          const all = problems.filter((p) => p.difficulty === level)
+          const n = all.filter((p) => p.status === 'done').length
+          return (
+            <div key={level}>
+              <p className="flex justify-between text-[13px]">
+                <span>{level} solved</span>
+                <span className="num text-muted">
+                  {n}/{all.length}
+                </span>
+              </p>
+              <Bar done={n} total={all.length} color={color} className="mt-1.5" />
+            </div>
+          )
+        })}
+      </div>
+
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 md:px-6">
         <label className="relative flex items-center">
           <Search size={14} strokeWidth={1.5} className="pointer-events-none absolute left-2 text-muted" />
@@ -192,7 +217,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search"
             aria-label="Search problems"
-            className="h-7 w-56 rounded-[6px] border border-border bg-bg pl-7 pr-7 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
+            className="h-8 w-56 rounded-[6px] border border-border bg-bg pl-7 pr-7 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
           />
           <kbd className="absolute right-1.5">/</kbd>
         </label>
@@ -251,7 +276,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
           aria-pressed={pinned}
           aria-label={pinned ? 'Pinned' : 'Pin filters'}
           title={pinned ? 'Filters open like this next time. Click to unpin.' : 'Open the page with these filters next time'}
-          className={`inline-flex h-7 items-center gap-1.5 rounded-[6px] border px-2 text-[13px] focus:border-accent focus:outline-none ${
+          className={`inline-flex h-8 items-center gap-1.5 rounded-[6px] border px-2 text-[13px] focus:border-accent focus:outline-none ${
             pinned ? 'border-accent text-accent' : 'border-border text-muted hover:text-text'
           }`}
         >
@@ -292,14 +317,14 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
                       setOpenId(p.id)
                     }}
                     aria-selected={active}
-                    className={`h-9 cursor-pointer border-b border-border transition-colors duration-150 ${
+                    className={`h-11 cursor-pointer border-b border-border transition-colors duration-150 ${
                       active ? 'bg-surface-hover' : 'hover:bg-surface-hover'
                     } ${openId === p.id ? 'shadow-[inset_2px_0_0_var(--c-accent)]' : ''} ${p.status === 'done' ? 'row-done' : ''}`}
                   >
                     <td className="num topic-bar px-3 text-right text-muted" style={tint}>
                       {i + 1}
                     </td>
-                    <td className="topic-title w-full min-w-40 max-w-0 truncate px-3 font-medium" style={tint}>
+                    <td className="topic-title w-full min-w-40 max-w-0 truncate px-3 text-[14px] font-medium" style={tint}>
                       {p.title}
                     </td>
                     <td className={`topic-text px-3 ${colTopic}`} style={tint}>
@@ -441,13 +466,13 @@ function SidePanel({
                 type="button"
                 disabled={busy}
                 onClick={() => act(() => onLog(p.id, o))}
-                className="h-7 rounded-[6px] border border-border px-2 capitalize text-muted hover:border-accent hover:text-text disabled:opacity-50"
+                className="h-8 rounded-[6px] border border-border px-2 capitalize text-muted hover:border-accent hover:text-text disabled:opacity-50"
               >
                 {o}
               </button>
             ))}
             {onUndo && latest && (
-              <button type="button" disabled={busy} onClick={() => act(() => onUndo(latest.id))} className="ml-auto h-7 px-2 text-muted hover:text-danger">
+              <button type="button" disabled={busy} onClick={() => act(() => onUndo(latest.id))} className="ml-auto h-8 px-2 text-muted hover:text-danger">
                 Undo last
               </button>
             )}
@@ -502,7 +527,7 @@ function SidePanel({
           <table className="w-full text-[13px]">
             <tbody>
               {[...attempts.data].reverse().map((a) => (
-                <tr key={a.id} className="h-7 border-b border-border last:border-b-0">
+                <tr key={a.id} className="h-8 border-b border-border last:border-b-0">
                   <td className="num text-muted">{formatShort(a.day)}</td>
                   <td className="text-muted">{a.kind === 'new' ? 'New' : 'Revision'}</td>
                   <td>

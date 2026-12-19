@@ -83,7 +83,7 @@ export function ResumesView({ resumes, apps, onSave, onDelete }: ResumesViewProp
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="ml-auto flex h-7 items-center gap-1.5 rounded-[6px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
+          className="ml-auto flex h-8 items-center gap-1.5 rounded-[6px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
         >
           <Plus size={14} strokeWidth={1.5} />
           Add resume
@@ -96,46 +96,45 @@ export function ResumesView({ resumes, apps, onSave, onDelete }: ResumesViewProp
 
       <div className="flex min-h-0 flex-1">
         <div className="min-w-0 flex-1 overflow-auto">
-          <table className="w-full text-[13px]">
-            <thead className="sticky top-0 bg-surface text-left text-[12px] text-muted">
-              <tr className="border-b border-border">
-                <th className="h-8 px-4 font-normal md:pl-6">Resume</th>
-                <th className="hidden px-2 font-normal md:table-cell">Made for</th>
-                <th className="px-2 font-normal">Status</th>
-                <th className="px-2 text-right font-normal">Sent</th>
-                <th className="px-2 text-right font-normal">Interviews</th>
-                <th className="px-4 font-normal md:pr-6">Open</th>
-              </tr>
-            </thead>
-            <tbody>
-              {resumes.map((r) => {
-                const u = usage.get(r.id)
-                return (
-                  <tr
-                    key={r.id}
-                    onClick={() => setEditing(r.id)}
-                    className={`cursor-pointer border-b border-border hover:bg-surface-hover ${editing === r.id ? 'bg-surface-hover' : ''}`}
-                  >
-                    <td className="h-9 px-4 md:pl-6">
-                      <span className="font-medium">{r.name}</span>
-                      {r.kind === 'master' && <span className="ml-1.5 text-[12px] text-accent">Master</span>}
-                      <span className="num ml-1.5 text-[12px] text-muted">{formatShort(r.created_at.slice(0, 10))}</span>
-                    </td>
-                    <td className="hidden max-w-60 truncate px-2 text-muted md:table-cell">{r.target ?? '-'}</td>
-                    <td className={`px-2 capitalize ${STATUS_TEXT[r.status]}`}>{r.status}</td>
-                    <td className="num px-2 text-right">{u?.sent ?? '-'}</td>
-                    <td className={`num px-2 text-right ${u?.interviews ? 'text-accent' : ''}`}>{u?.interviews ?? '-'}</td>
-                    <td className="px-4 md:pr-6" onClick={(e) => e.stopPropagation()}>
-                      <span className="flex gap-3 text-[12px]">
-                        {r.overleaf_url && <OpenLink href={r.overleaf_url}>Overleaf</OpenLink>}
-                        {r.pdf_url && <OpenLink href={r.pdf_url}>PDF</OpenLink>}
-                      </span>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
+          <ul className="grid gap-3 p-4 sm:grid-cols-2 md:px-6 xl:grid-cols-3">
+            {resumes.map((r) => {
+              const u = usage.get(r.id)
+              return (
+                <li
+                  key={r.id}
+                  className={`flex flex-col gap-3 rounded-[10px] border bg-surface p-4 text-[13px] ${
+                    editing === r.id ? 'border-accent' : 'border-border'
+                  } ${r.status === 'retired' ? 'opacity-70' : ''}`}
+                >
+                  <button type="button" onClick={() => setEditing(r.id)} className="text-left">
+                    <span className="flex items-baseline justify-between gap-2">
+                      <span className="truncate text-[16px] font-semibold">{r.name}</span>
+                      <span className={`capitalize ${STATUS_TEXT[r.status]}`}>{r.status}</span>
+                    </span>
+                    <span className="mt-1 line-clamp-2 text-muted">{r.target ?? 'No target role'}</span>
+                    <span className="mt-1 block text-muted">
+                      {r.kind === 'master' && <span className="mr-2 text-accent">Master</span>}
+                      Added <span className="num">{formatShort(r.created_at.slice(0, 10))}</span>
+                    </span>
+                  </button>
+                  <dl className="grid grid-cols-2 border-t border-border pt-3">
+                    <div>
+                      <dt className="text-muted">Sent</dt>
+                      <dd className="num text-[22px] leading-7">{u?.sent ?? 0}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted">Interviews</dt>
+                      <dd className={`num text-[22px] leading-7 ${u?.interviews ? 'text-accent' : ''}`}>{u?.interviews ?? 0}</dd>
+                    </div>
+                  </dl>
+                  <span className="flex gap-3">
+                    {r.overleaf_url && <OpenLink href={r.overleaf_url}>Overleaf</OpenLink>}
+                    {r.pdf_url && <OpenLink href={r.pdf_url}>PDF</OpenLink>}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
           {resumes.length === 0 && (
             <p className="px-4 py-6 text-muted md:px-6">No resumes yet. Add the master first: its Overleaf link and a short name.</p>
           )}
@@ -177,7 +176,7 @@ function OpenLink({ href, children }: { href: string; children: React.ReactNode 
 }
 
 const INPUT =
-  'h-7 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
+  'h-8 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
 const clean = (v: string | null) => (v && v.trim() ? v.trim() : null)
 
 function ResumeForm({
@@ -273,10 +272,10 @@ function ResumeForm({
           </p>
         )}
         <div className="flex items-center gap-2 pt-1">
-          <button type="submit" disabled={busy} className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50">
+          <button type="submit" disabled={busy} className="h-8 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50">
             {resume ? 'Save' : 'Add resume'}
           </button>
-          <button type="button" onClick={onClose} className="h-7 rounded-[6px] px-2 text-muted hover:text-text">
+          <button type="button" onClick={onClose} className="h-8 rounded-[6px] px-2 text-muted hover:text-text">
             Cancel
           </button>
           {onDelete &&
@@ -285,12 +284,12 @@ function ResumeForm({
                 type="button"
                 disabled={busy}
                 onClick={() => run(onDelete)}
-                className="ml-auto h-7 rounded-[6px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
+                className="ml-auto h-8 rounded-[6px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
               >
                 Confirm delete
               </button>
             ) : (
-              <button type="button" onClick={() => setConfirm(true)} className="ml-auto h-7 px-2 text-muted hover:text-danger">
+              <button type="button" onClick={() => setConfirm(true)} className="ml-auto h-8 px-2 text-muted hover:text-danger">
                 Delete
               </button>
             ))}

@@ -1,6 +1,7 @@
 import { ExternalLink, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { PageHeader } from '../components/Layout'
+import { Monogram } from '../components/Monogram'
 import { Select } from '../components/Panel'
 import {
   type Application,
@@ -123,9 +124,10 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
 
       <section aria-label="Today's picks" className="border-b border-border px-4 py-3 md:px-6">
         <h2 className="mb-1.5 text-[13px] font-medium text-muted">Check today</h2>
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
+        <ul className="flex flex-wrap gap-2 text-[13px]">
           {picks.map((p) => (
-            <li key={p.id}>
+            <li key={p.id} className="flex items-center gap-2 rounded-[10px] border border-border bg-surface px-3 py-2">
+              <Monogram name={p.name} size={24} />
               <CareersLink row={p} />
               <span className="ml-1.5 text-[12px] text-muted">{p.category}</span>
             </li>
@@ -142,7 +144,7 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search"
             aria-label="Search companies"
-            className="h-7 w-48 rounded-[6px] border border-border bg-bg pl-7 pr-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
+            className="h-8 w-48 rounded-[6px] border border-border bg-bg pl-7 pr-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none"
           />
         </label>
         <Select
@@ -189,7 +191,10 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
               const links = companySearchLinks(r.name)
               return (
                 <tr key={r.id} className={`border-b border-border hover:bg-surface-hover ${r.excluded ? 'text-muted' : ''}`}>
-                  <td className="h-9 px-4 md:pl-6">
+                  <td className="h-12 px-4 md:pl-6">
+                    <span className="mr-2 inline-block align-middle">
+                      <Monogram name={r.name} size={24} />
+                    </span>
                     <CareersLink row={r} />
                     {r.remote_friendly && <span className="ml-1.5 text-[12px] text-info">Remote</span>}
                   </td>

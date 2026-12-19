@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHeader } from '../components/Layout'
+import { Monogram } from '../components/Monogram'
 import { Panel } from '../components/Panel'
 import { AppAnalytics } from '../components/AppAnalytics'
 import {
@@ -140,7 +141,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
             <span className="num">{dueSoon}</span> next {dueSoon === 1 ? 'step' : 'steps'} due
           </span>
         )}
-        <div role="tablist" aria-label="View" className="flex h-7 items-stretch gap-3 text-[13px]">
+        <div role="tablist" aria-label="View" className="flex h-8 items-stretch gap-3 text-[13px]">
           {(['board', 'analytics'] as const).map((v) => (
             <button
               key={v}
@@ -159,7 +160,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
           <select
             value={entry}
             onChange={(e) => setEntry(e.target.value as 'all' | EntryType)}
-            className="h-7 rounded-[6px] border border-border bg-bg px-1.5 text-[13px] text-text focus:border-accent focus:outline-none"
+            className="h-8 rounded-[6px] border border-border bg-bg px-1.5 text-[13px] text-text focus:border-accent focus:outline-none"
           >
             <option value="all">All entries</option>
             <option value="manual">Manual</option>
@@ -169,7 +170,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="ml-auto flex h-7 items-center gap-1.5 rounded-[6px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
+          className="ml-auto flex h-8 items-center gap-1.5 rounded-[6px] border border-accent/40 px-2 text-[13px] text-accent hover:bg-accent/10"
         >
           <Plus size={14} strokeWidth={1.5} />
           New
@@ -190,27 +191,34 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
                     <span className={STAGE_TEXT[stage]}>{stage}</span>
                     <span className="num font-normal text-muted">{rows.length}</span>
                   </h2>
-                  <ul>
+                  <ul className="flex flex-col gap-2 p-2">
                     {rows.map((a) => (
                       <li key={a.id}>
                         <button
                           type="button"
                           onClick={() => setEditing(a.id)}
-                          className={`block w-full border-b border-border px-4 py-2 text-left text-[13px] transition-colors duration-150 hover:bg-surface-hover ${
-                            editing === a.id ? 'bg-surface-hover shadow-[inset_2px_0_0_var(--c-accent)]' : ''
+                          className={`block w-full rounded-[10px] border bg-surface p-3 text-left text-[13px] transition-colors duration-150 hover:bg-surface-hover ${
+                            editing === a.id ? 'border-accent' : 'border-border'
                           }`}
                         >
-                          <span className={`block truncate font-medium ${stage === 'Closed' ? 'text-muted' : ''}`}>
-                            {a.company}
+                          <span className="mb-1.5 flex items-center gap-2">
+                            <Monogram name={a.company} />
+                            <span className={`min-w-0 flex-1 truncate text-[14px] font-medium ${stage === 'Closed' ? 'text-muted' : ''}`}>
+                              {a.company}
+                            </span>
                           </span>
-                          {a.role && <span className="block truncate text-muted">{a.role}</span>}
+                          {a.role && <span className="line-clamp-2 text-muted">{a.role}</span>}
                           <Meta app={a} />
                           <NextStep app={a} today={today} />
                         </button>
                       </li>
                     ))}
                   </ul>
-                  {rows.length === 0 && <p className="px-4 py-2 text-[13px] text-muted">None</p>}
+                  {rows.length === 0 && (
+                    <p className="m-2 rounded-[10px] border border-dashed border-border px-3 py-4 text-center text-[13px] text-muted">
+                      None
+                    </p>
+                  )}
                 </section>
               )
             })}
@@ -367,7 +375,7 @@ function ApplicationForm({
           <button
             type="button"
             onClick={() => setDraft((d) => ({ ...d, stage: 'Closed', closed_reason: 'Not relevant' }))}
-            className="h-7 self-start rounded-[6px] border border-border px-2 text-muted hover:border-danger/50 hover:text-danger"
+            className="h-8 self-start rounded-[6px] border border-border px-2 text-muted hover:border-danger/50 hover:text-danger"
           >
             Not relevant
           </button>
@@ -611,11 +619,11 @@ function ApplicationForm({
           <button
             type="submit"
             disabled={busy}
-            className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
+            className="h-8 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
           >
             {app ? 'Save' : 'Add application'}
           </button>
-          <button type="button" onClick={onClose} className="h-7 rounded-[6px] px-2 text-muted hover:text-text">
+          <button type="button" onClick={onClose} className="h-8 rounded-[6px] px-2 text-muted hover:text-text">
             Cancel
           </button>
           {onDelete &&
@@ -624,7 +632,7 @@ function ApplicationForm({
                 type="button"
                 disabled={busy}
                 onClick={() => run(onDelete)}
-                className="ml-auto h-7 rounded-[6px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
+                className="ml-auto h-8 rounded-[6px] border border-danger/50 px-2 text-danger hover:bg-danger/10"
               >
                 Confirm delete
               </button>
@@ -632,7 +640,7 @@ function ApplicationForm({
               <button
                 type="button"
                 onClick={() => setConfirmDelete(true)}
-                className="ml-auto h-7 px-2 text-muted hover:text-danger"
+                className="ml-auto h-8 px-2 text-muted hover:text-danger"
               >
                 Delete
               </button>
@@ -644,7 +652,7 @@ function ApplicationForm({
 }
 
 const INPUT =
-  'h-7 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
+  'h-8 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
 
 function Field({ label, children }: { label: string; children: (id: string) => React.ReactNode }) {
   const id = useId()

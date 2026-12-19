@@ -224,7 +224,7 @@ function ReviewForm({
   }
 
   const input =
-    'h-7 rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
+    'h-8 rounded-[6px] border border-border bg-bg px-2 text-[13px] placeholder:text-muted focus:border-accent focus:outline-none'
 
   return (
     <form onSubmit={submit} className="px-4 pb-3 text-[13px] md:px-6">
@@ -254,7 +254,7 @@ function ReviewForm({
         <button
           type="submit"
           disabled={state === 'saving'}
-          className="h-7 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
+          className="h-8 rounded-[6px] bg-accent px-3 font-medium text-bg hover:opacity-90 disabled:opacity-50"
         >
           {week.reviewed_at ? 'Update review' : 'Save review'}
         </button>
@@ -281,7 +281,7 @@ function ReviewForm({
               type="button"
               onClick={accept}
               disabled={accepting}
-              className="h-7 rounded-[6px] border border-accent/50 px-2 text-accent hover:bg-accent/10 disabled:opacity-50"
+              className="h-8 rounded-[6px] border border-accent/50 px-2 text-accent hover:bg-accent/10 disabled:opacity-50"
             >
               Accept
             </button>
@@ -368,7 +368,7 @@ function TopicBars({ topics }: { topics: ProgressData['topics'] }) {
       {topics.map((t) => {
         const complete = t.total > 0 && t.done >= t.total
         return (
-          <li key={t.topic} className="flex h-7 items-center gap-3 text-[13px]">
+          <li key={t.topic} className="flex h-8 items-center gap-3 text-[13px]">
             <span className={`w-44 shrink-0 truncate ${complete ? 'text-muted' : ''}`} title={t.topic}>
               {t.topic}
             </span>

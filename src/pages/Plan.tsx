@@ -110,15 +110,21 @@ export function PlanView({ today }: { today: string }) {
           Practice companies so the first real interviews are not your Dream ones.
         </p>
 
-        <ol className="mt-4">
+        <ol className="mt-5 border-l-2 border-border">
           {PHASES.map((p) => {
             const now = week >= p.weeks[0] && week <= p.weeks[1]
             return (
               <li
                 key={p.name}
                 aria-current={now ? 'step' : undefined}
-                className={`border-t border-border py-4 ${now ? 'shadow-[inset_2px_0_0_var(--c-accent)] pl-3' : ''}`}
+                className={`relative mb-4 ml-5 rounded-[10px] border p-4 ${now ? 'border-accent bg-surface' : 'border-border'}`}
               >
+                <span
+                  aria-hidden
+                  className={`absolute -left-[27px] top-5 h-3 w-3 rounded-full border-2 ${
+                    week > p.weeks[1] ? 'border-success bg-success' : now ? 'border-accent bg-accent' : 'border-border bg-bg'
+                  }`}
+                />
                 <div className="flex flex-wrap items-baseline gap-x-3">
                   <h2 className="text-[16px] font-semibold">{p.name}</h2>
                   <span className="num text-[13px] text-muted">
@@ -127,6 +133,13 @@ export function PlanView({ today }: { today: string }) {
                   {now && <span className="text-[12px] font-medium text-accent">Now</span>}
                 </div>
                 <p className="mt-1 text-[14px]">{p.goal}</p>
+                {now && (
+                  <div className="mt-2 flex gap-1" role="img" aria-label={`Week ${week - p.weeks[0] + 1} of ${p.weeks[1] - p.weeks[0] + 1} in this phase`}>
+                    {Array.from({ length: p.weeks[1] - p.weeks[0] + 1 }, (_, i) => (
+                      <span key={i} className={`h-1.5 flex-1 rounded-full ${p.weeks[0] + i <= week ? 'bg-accent' : 'bg-border'}`} />
+                    ))}
+                  </div>
+                )}
                 <div className="mt-2 grid gap-4 text-[13px] md:grid-cols-2">
                   <div>
                     <h3 className="mb-1 text-[13px] font-medium text-muted">Study</h3>

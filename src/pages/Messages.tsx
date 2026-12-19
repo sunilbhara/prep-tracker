@@ -2,7 +2,6 @@ import { Check, Copy } from 'lucide-react'
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PageHeader } from '../components/Layout'
-import { PanelHeading } from '../components/Panel'
 import { FIELDS, type FieldKey, GROUPS, type Template, draft, fill } from '../lib/messages'
 
 type Values = Partial<Record<FieldKey, string>>
@@ -28,6 +27,8 @@ export function MessagesPage() {
     job: params.get('job') ?? '',
   }))
 
+  const [group, setGroup] = useState(GROUPS[0].title)
+
   const set = (key: FieldKey, value: string) => {
     const next = { ...values, [key]: value }
     setValues(next)
@@ -48,21 +49,30 @@ export function MessagesPage() {
                 value={values[key] ?? ''}
                 onChange={(e) => set(key, e.target.value)}
                 placeholder={example}
-                className="h-7 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] text-text placeholder:text-muted focus:border-accent focus:outline-none"
+                className="h-8 w-full rounded-[6px] border border-border bg-bg px-2 text-[13px] text-text placeholder:text-muted focus:border-accent focus:outline-none"
               />
             </label>
           ))}
         </div>
-        <div className="flex max-w-3xl flex-col gap-6 px-4 py-4 md:px-6">
+        <div role="tablist" aria-label="Message type" className="flex gap-2 overflow-x-auto px-4 pt-4 md:px-6">
           {GROUPS.map((g) => (
-            <section key={g.title} aria-label={g.title}>
-              <PanelHeading>{g.title}</PanelHeading>
-              <div className="flex flex-col gap-3">
-                {g.items.map((t) => (
-                  <Draft key={t.id} template={t} values={values} />
-                ))}
-              </div>
-            </section>
+            <button
+              key={g.title}
+              type="button"
+              role="tab"
+              aria-selected={group === g.title}
+              onClick={() => setGroup(g.title)}
+              className={`h-8 shrink-0 rounded-full border px-3 text-[13px] ${
+                group === g.title ? 'border-accent bg-accent/10 text-accent' : 'border-border text-muted hover:text-text'
+              }`}
+            >
+              {g.title}
+            </button>
+          ))}
+        </div>
+        <div className="grid items-start gap-3 px-4 py-4 md:px-6 xl:grid-cols-2">
+          {GROUPS.find((g) => g.title === group)!.items.map((t) => (
+            <Draft key={t.id} template={t} values={values} />
           ))}
         </div>
       </div>
@@ -82,7 +92,7 @@ function Draft({ template: t, values }: { template: Template; values: Values }) 
     setCopied(what)
     setTimeout(() => setCopied(null), 1500)
   }
-  const button = 'flex h-7 items-center gap-1.5 rounded-[6px] border border-border px-2 text-[13px] hover:bg-surface-hover'
+  const button = 'flex h-8 items-center gap-1.5 rounded-[6px] border border-border px-2 text-[13px] hover:bg-surface-hover'
 
   return (
     <article className="rounded-[6px] border border-border bg-surface p-3">

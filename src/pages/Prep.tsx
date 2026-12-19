@@ -1,3 +1,4 @@
+import { Bar } from '../components/Stats'
 import { AnimatePresence } from 'framer-motion'
 import { BookOpen, Check, Code2, Play } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -161,6 +162,34 @@ export function PrepView({ items, today, onToggle, onSave }: PrepViewProps) {
         )}
       </PageHeader>
 
+      <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-border px-4 py-3 md:px-6">
+        {TRACKS.map((t) => {
+          const all = items.filter((p) => p.track === t)
+          if (!all.length) return null
+          const n = all.filter((p) => p.status === 'done').length
+          const on = track === t
+          return (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={on}
+              aria-label={`Show only ${t}`}
+              onClick={() => setTrack(on ? 'all' : t)}
+              className={`min-w-36 flex-1 rounded-[10px] border p-3 text-left transition-colors duration-150 ${
+                on ? 'border-prep bg-prep/10' : 'border-border bg-surface hover:bg-surface-hover'
+              }`}
+            >
+              <span className="block truncate text-[13px] font-medium">{t}</span>
+              <span className="num block text-[22px] leading-8">
+                {n}
+                <span className="text-[13px] text-muted">/{all.length}</span>
+              </span>
+              <Bar done={n} total={all.length} color="bg-prep" className="mt-1" />
+            </button>
+          )
+        })}
+      </div>
+
       <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 md:px-6">
         <Select
           label="Track"
@@ -207,7 +236,7 @@ export function PrepView({ items, today, onToggle, onSave }: PrepViewProps) {
                         setCursor(i)
                         setOpenId(p.id)
                       }}
-                      className={`flex h-9 cursor-pointer items-center gap-3 border-b border-border px-4 text-[13px] transition-colors duration-150 md:px-6 ${
+                      className={`flex h-12 cursor-pointer items-center gap-3 border-b border-border px-4 text-[14px] transition-colors duration-150 md:px-6 ${
                         i === cursor ? 'bg-surface-hover' : 'hover:bg-surface-hover'
                       } ${openId === p.id ? 'shadow-[inset_2px_0_0_var(--c-accent)]' : ''}`}
                     >
@@ -255,7 +284,7 @@ function DoneToggle({ item: p, onToggle }: { item: Prep; onToggle: PrepViewProps
         e.stopPropagation()
         onToggle(p.id, !done)
       }}
-      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-150 ${
+      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-150 ${
         done ? 'border-prep bg-prep text-bg' : 'border-border hover:border-prep'
       }`}
     >
@@ -363,7 +392,7 @@ function PrepPanel({
           <button
             type="button"
             onClick={() => onToggle(p.id, !done)}
-            className="h-7 rounded-[6px] border border-border px-2 text-[13px] text-muted hover:border-prep hover:text-text"
+            className="h-8 rounded-[6px] border border-border px-2 text-[13px] text-muted hover:border-prep hover:text-text"
           >
             {done ? 'Mark not done' : 'Mark done'}
             <kbd className="ml-2">x</kbd>

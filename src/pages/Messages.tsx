@@ -54,7 +54,7 @@ export function MessagesPage() {
             </label>
           ))}
         </div>
-        <div role="tablist" aria-label="Message type" className="flex gap-2 overflow-x-auto px-4 pt-4 md:px-6">
+        <div role="tablist" aria-label="Message type" className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-4 md:px-6">
           {GROUPS.map((g) => (
             <button
               key={g.title}

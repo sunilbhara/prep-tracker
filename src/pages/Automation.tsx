@@ -139,8 +139,8 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
             <thead>
               <tr className="text-muted">
                 <th className="pr-4 text-left font-normal"> </th>
-                {dates.map((d) => (
-                  <th key={d} className={`num w-8 px-0.5 text-center font-normal ${d === data.today ? 'text-accent' : ''}`}>
+                {dates.map((d, i) => (
+                  <th key={d} className={`${i < dates.length - 7 ? 'hidden sm:table-cell ' : ''}num w-8 px-0.5 text-center font-normal ${d === data.today ? 'text-accent' : ''}`}>
                     {d.slice(8)}
                   </th>
                 ))}
@@ -152,12 +152,12 @@ export function AutomationView({ data, suggestions, settings, busy, onDecide, on
                   <th scope="row" className="h-8 whitespace-nowrap pr-4 text-left text-[13px] font-normal">
                     {t.label}
                   </th>
-                  {dates.map((d) => {
+                  {dates.map((d, i) => {
                     const c = grid.get(`${t.task}|${d}`)!
                     const v = CELL[c.state]
                     const msg = c.runs.at(-1)?.message
                     return (
-                      <td key={d} className="text-center">
+                      <td key={d} className={`text-center ${i < dates.length - 7 ? 'hidden sm:table-cell' : ''}`}>
                         <span
                           role="img"
                           aria-label={`${t.label}, ${formatShort(d)}: ${v.label}${msg ? `. ${msg}` : ''}`}

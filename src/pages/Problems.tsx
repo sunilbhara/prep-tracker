@@ -106,6 +106,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
   }, [pinned, step, topic, status, conf, due])
   const [cursor, setCursor] = useState(0)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
   const rowRefs = useRef<(HTMLTableRowElement | null)[]>([])
 
@@ -197,7 +198,10 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
           return (
             <div key={level}>
               <p className="flex justify-between text-[13px]">
-                <span>{level} solved</span>
+                <span className="truncate">
+                  {level}
+                  <span className="hidden sm:inline"> solved</span>
+                </span>
                 <span className="num text-muted">
                   {n}/{all.length}
                 </span>
@@ -208,8 +212,20 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
         })}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 md:px-6">
-        <label className="relative flex items-center">
+      <div
+        className={`flex flex-wrap items-center gap-2 border-b border-border px-4 py-2 md:px-6 ${
+          filtersOpen ? '' : 'max-md:[&>select]:hidden max-md:[&>.filter-extra]:hidden'
+        }`}
+      >
+        <button
+          type="button"
+          aria-expanded={filtersOpen}
+          onClick={() => setFiltersOpen((v) => !v)}
+          className="order-first h-10 rounded-[8px] border border-border px-3 text-[13px] md:hidden"
+        >
+          {filtersOpen ? 'Hide filters' : 'Filters'}
+        </button>
+        <label className="relative flex items-center max-md:order-first max-md:flex-1 max-md:[&>input]:w-full">
           <Search size={14} strokeWidth={1.5} className="pointer-events-none absolute left-2 text-muted" />
           <input
             ref={searchRef}
@@ -276,7 +292,7 @@ export function ProblemsView({ problems, today, loadAttempts, onSaveNote, onSave
           aria-pressed={pinned}
           aria-label={pinned ? 'Pinned' : 'Pin filters'}
           title={pinned ? 'Filters open like this next time. Click to unpin.' : 'Open the page with these filters next time'}
-          className={`inline-flex h-8 items-center gap-1.5 rounded-[6px] border px-2 text-[13px] focus:border-accent focus:outline-none ${
+          className={`filter-extra inline-flex h-8 items-center gap-1.5 rounded-[6px] border px-2 text-[13px] focus:border-accent focus:outline-none ${
             pinned ? 'border-accent text-accent' : 'border-border text-muted hover:text-text'
           }`}
         >

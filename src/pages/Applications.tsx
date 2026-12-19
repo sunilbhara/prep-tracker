@@ -174,9 +174,24 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
         >
           <Plus size={14} strokeWidth={1.5} />
           New
-          <kbd>n</kbd>
+          <kbd className="hidden md:inline">n</kbd>
         </button>
       </PageHeader>
+
+      {view === 'board' && (
+        <nav aria-label="Jump to stage" className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto border-b border-border px-4 py-2 md:hidden">
+          {STAGES.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => document.getElementById(`stage-${s}`)?.scrollIntoView({ block: 'start' })}
+              className={`h-9 shrink-0 rounded-full border border-border bg-surface px-3 text-[13px] ${STAGE_TEXT[s]}`}
+            >
+              {s} <span className="num text-muted">{shown.filter((a) => a.stage === s).length}</span>
+            </button>
+          ))}
+        </nav>
+      )}
 
       <div className="flex min-h-0 flex-1">
         {view === 'analytics' ? (
@@ -186,7 +201,7 @@ export function ApplicationsView({ apps, resumes = [], today, onSave, onDelete }
             {STAGES.map((stage) => {
               const rows = shown.filter((a) => a.stage === stage)
               return (
-                <section key={stage} aria-label={stage} className="min-w-0 md:min-h-full">
+                <section key={stage} id={`stage-${stage}`} aria-label={stage} className="min-w-0 md:min-h-full">
                   <h2 className="sticky top-0 z-10 flex h-8 items-center gap-2 border-b border-border bg-surface px-4 text-[13px] font-medium">
                     <span className={STAGE_TEXT[stage]}>{stage}</span>
                     <span className="num font-normal text-muted">{rows.length}</span>

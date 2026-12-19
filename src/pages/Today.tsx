@@ -182,7 +182,7 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
   const notes = dayNotes(plan)
 
   return (
-    <div className="mx-auto max-w-[960px]">
+    <div className="mx-auto flex max-w-[960px] flex-col">
       <PageHeader title="Today">
         <span className="num text-muted">{formatDay(plan.date)}</span>
         <span className="num text-muted">
@@ -253,7 +253,7 @@ export function TodayView({ plan, error, dayTypeBusy, onLog, onUndo, onPrep, onL
         </p>
       )}
 
-      {momentum}
+      <div className="order-last md:order-none">{momentum}</div>
 
       {sections.map((s) => (
         <section key={s.kind} aria-labelledby={`h-${s.kind}`}>

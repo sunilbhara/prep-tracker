@@ -24,26 +24,30 @@ import { useTheme } from '../lib/theme'
 import { Shortcuts } from './Shortcuts'
 
 export const NAV = [
-  { to: '/', label: 'Today', icon: CalendarCheck, key: 'g t', mobile: true },
-  { to: '/problems', label: 'Problems', icon: ListChecks, key: 'g p', mobile: true },
-  { to: '/prep', label: 'Prep', icon: NotebookPen, key: 'g r', mobile: true },
-  { to: '/applications', label: 'Applications', icon: Briefcase, key: 'g a', mobile: true },
-  { to: '/messages', label: 'Messages', icon: MessageSquare, key: 'g s', mobile: false },
-  { to: '/companies', label: 'Companies', icon: Building2, key: 'g c', mobile: false },
-  { to: '/resumes', label: 'Resumes', icon: FileText, key: 'g v', mobile: false },
-  { to: '/progress', label: 'Progress', icon: BarChart3, key: 'g g', mobile: false },
-  { to: '/plan', label: 'Plan', icon: MapIcon, key: 'g l', mobile: false },
-  { to: '/automation', label: 'Automation', icon: Activity, key: 'g m', mobile: false },
-  { to: '/guide', label: 'Guide', icon: BookOpen, key: 'g h', mobile: false },
+  { to: '/', label: 'Today', icon: CalendarCheck, key: 'g t', mobile: true, hue: 70 },
+  { to: '/problems', label: 'Problems', icon: ListChecks, key: 'g p', mobile: true, hue: 250 },
+  { to: '/prep', label: 'Prep', icon: NotebookPen, key: 'g r', mobile: true, hue: 185 },
+  { to: '/applications', label: 'Applications', icon: Briefcase, key: 'g a', mobile: true, hue: 300 },
+  { to: '/messages', label: 'Messages', icon: MessageSquare, key: 'g s', mobile: false, hue: 350 },
+  { to: '/companies', label: 'Companies', icon: Building2, key: 'g c', mobile: false, hue: 220 },
+  { to: '/resumes', label: 'Resumes', icon: FileText, key: 'g v', mobile: false, hue: 35 },
+  { to: '/progress', label: 'Progress', icon: BarChart3, key: 'g g', mobile: false, hue: 150 },
+  { to: '/plan', label: 'Plan', icon: MapIcon, key: 'g l', mobile: false, hue: 275 },
+  { to: '/automation', label: 'Automation', icon: Activity, key: 'g m', mobile: false, hue: 110 },
+  { to: '/guide', label: 'Guide', icon: BookOpen, key: 'g h', mobile: false, hue: 20 },
 ] as const
 
 const iconProps = { size: 16, strokeWidth: 1.5 }
+
+/** Each area has its own colour; lightness follows the theme. */
+const tone = (hue: number) => `oklch(var(--topic-l) 0.12 ${hue})`
 
 export function Layout() {
   const { theme, toggle } = useTheme()
   const location = useLocation()
   const outlet = useOutlet()
   const reduce = useReducedMotion()
+  const section = NAV.find((n) => (n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)))
 
   return (
     <div className="flex h-full">
@@ -55,23 +59,24 @@ export function Layout() {
           <span className="font-semibold">Cadence</span>
         </div>
         <nav className="flex flex-1 flex-col gap-px p-2" aria-label="Main">
-          {NAV.map(({ to, label, icon: Icon, key }) => (
+          {NAV.map(({ to, label, icon: Icon, key, hue }) => (
             <NavLink
               key={to}
               to={to}
               end={to === '/'}
               title={`${label} (${key})`}
+              style={{ '--c-section': tone(hue) } as React.CSSProperties}
               className={({ isActive }) =>
-                `relative flex h-8 items-center gap-2.5 rounded-[6px] px-2 text-[13px] transition-colors duration-150 ${
+                `relative flex h-9 items-center gap-2.5 rounded-[6px] px-2 text-[13px] transition-colors duration-150 ${
                   isActive
-                    ? 'bg-accent/[0.09] font-medium text-text before:absolute before:inset-y-1.5 before:-left-2 before:w-0.5 before:rounded-[1px] before:bg-accent'
+                    ? 'section-fill font-medium text-text before:absolute before:inset-y-1.5 before:-left-2 before:w-1 before:rounded-full before:bg-[var(--c-section)]'
                     : 'text-muted hover:bg-surface-hover hover:text-text'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <Icon {...iconProps} className={isActive ? 'text-accent' : ''} />
+                  <Icon {...iconProps} className={`text-[var(--c-section)] ${isActive ? '' : 'opacity-80'}`} />
                   {label}
                   <span className="ml-auto hidden font-mono text-[11px] text-muted lg:inline">{key}</span>
                 </>
@@ -108,12 +113,15 @@ export function Layout() {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 overflow-y-auto pb-14 md:pb-0">
+      <main
+        className="min-w-0 flex-1 overflow-y-auto pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0"
+        style={{ '--c-section': tone(section?.hue ?? 70) } as React.CSSProperties}
+      >
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={reduce ? undefined : { opacity: 0 }}
             transition={fast}
             className="h-full"
@@ -125,20 +133,27 @@ export function Layout() {
 
       {/* Mobile bottom bar */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-20 flex h-14 border-t border-border bg-surface md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 flex h-[calc(4rem+env(safe-area-inset-bottom))] border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label="Main mobile"
       >
-        {[...NAV.filter((n) => n.mobile), { to: '/more', label: 'More', icon: Menu }].map(({ to, label, icon: Icon }) => (
+        {[...NAV.filter((n) => n.mobile), { to: '/more', label: 'More', icon: Menu, hue: 20 }].map(({ to, label, icon: Icon, hue }) => (
           <NavLink
             key={to}
             to={to}
             end={to === '/'}
+            style={{ '--c-section': tone(hue) } as React.CSSProperties}
             className={({ isActive }) =>
-              `flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] ${isActive ? 'text-accent' : 'text-muted'}`
+              `flex flex-1 flex-col items-center justify-center gap-1 text-[11px] ${isActive ? 'text-text' : 'text-muted'}`
             }
           >
-            <Icon {...iconProps} />
-            {label === 'Applications' ? 'Apps' : label}
+            {({ isActive }) => (
+              <>
+                <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors duration-200 ${isActive ? 'section-fill' : ''}`}>
+                  <Icon size={18} strokeWidth={1.75} className="text-[var(--c-section)]" />
+                </span>
+                {label === 'Applications' ? 'Apps' : label}
+              </>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -148,7 +163,8 @@ export function Layout() {
 
 export function PageHeader({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <header className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-3 md:px-6">
+    <header className="section-header flex min-h-16 flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-3 md:px-6">
+      <span aria-hidden className="-mr-1 h-6 w-1.5 rounded-full bg-[var(--c-section,var(--c-accent))]" />
       <h1 className="text-[24px] font-semibold leading-8 tracking-[-0.01em]">{title}</h1>
       {children}
     </header>

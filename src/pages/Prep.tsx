@@ -162,7 +162,7 @@ export function PrepView({ items, today, onToggle, onSave }: PrepViewProps) {
         )}
       </PageHeader>
 
-      <div className="flex shrink-0 gap-2 overflow-x-auto border-b border-border px-4 py-3 md:px-6">
+      <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto border-b border-border px-4 py-3 md:px-6">
         {TRACKS.map((t) => {
           const all = items.filter((p) => p.track === t)
           if (!all.length) return null

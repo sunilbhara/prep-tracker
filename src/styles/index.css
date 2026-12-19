@@ -144,3 +144,52 @@ kbd {
 .row-done[aria-selected='true'] {
   background-color: color-mix(in srgb, var(--c-success) 25%, var(--c-bg));
 }
+
+/* Section colour: the area you are in tints its header and navigation. */
+.section-fill {
+  background-color: color-mix(in oklab, var(--c-section, var(--c-accent)) 16%, transparent);
+}
+.section-header {
+  background-color: color-mix(in oklab, var(--c-section, var(--c-accent)) 9%, var(--c-bg));
+}
+
+/* Motion that answers a touch or pointer. The reduced-motion rule above switches it off. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  button,
+  a,
+  input,
+  select {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 120ms ease,
+      opacity 180ms ease;
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border) transparent;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Phones: controls big enough to tap, and 16px inputs so the browser does not zoom on focus. */
+@media (max-width: 767px) {
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  main select,
+  main input:not([type='checkbox']) {
+    min-height: 40px;
+  }
+}

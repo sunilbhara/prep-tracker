@@ -124,9 +124,9 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
 
       <section aria-label="Today's picks" className="border-b border-border px-4 py-3 md:px-6">
         <h2 className="mb-1.5 text-[13px] font-medium text-muted">Check today</h2>
-        <ul className="flex flex-wrap gap-2 text-[13px]">
+        <ul className="no-scrollbar flex gap-2 overflow-x-auto text-[13px] md:flex-wrap">
           {picks.map((p) => (
-            <li key={p.id} className="flex items-center gap-2 rounded-[10px] border border-border bg-surface px-3 py-2">
+            <li key={p.id} className="flex shrink-0 items-center gap-2 rounded-[10px] border border-border bg-surface px-3 py-2">
               <Monogram name={p.name} size={24} />
               <CareersLink row={p} />
               <span className="ml-1.5 text-[12px] text-muted">{p.category}</span>
@@ -176,12 +176,12 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
               <th className="h-8 px-4 font-normal md:pl-6">Company</th>
               <th className="hidden px-2 font-normal md:table-cell">Group</th>
               <th className="px-2 text-right font-normal">Applied</th>
-              <th className="px-2 text-right font-normal">Interviews</th>
+              <th className="hidden px-2 text-right font-normal sm:table-cell">Interviews</th>
               <th className="hidden px-2 text-right font-normal sm:table-cell">Rejected</th>
               <th className="hidden px-2 font-normal lg:table-cell">Last applied</th>
-              <th className="px-2 font-normal">Search</th>
+              <th className="hidden px-2 font-normal sm:table-cell">Search</th>
               <th className="px-2 font-normal">Priority</th>
-              <th className="px-4 font-normal md:pr-6">
+              <th className="hidden px-4 font-normal sm:table-cell md:pr-6">
                 <span className="sr-only">Exclude</span>
               </th>
             </tr>
@@ -200,10 +200,10 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
                   </td>
                   <td className="hidden px-2 text-muted md:table-cell">{r.category}</td>
                   <td className="num px-2 text-right">{r.applied || '-'}</td>
-                  <td className={`num px-2 text-right ${r.interviews ? 'text-accent' : ''}`}>{r.interviews || '-'}</td>
+                  <td className={`num hidden px-2 text-right sm:table-cell ${r.interviews ? 'text-accent' : ''}`}>{r.interviews || '-'}</td>
                   <td className="num hidden px-2 text-right sm:table-cell">{r.rejected || '-'}</td>
                   <td className="num hidden px-2 text-muted lg:table-cell">{r.lastApplied ? formatShort(r.lastApplied) : '-'}</td>
-                  <td className="px-2">
+                  <td className="hidden sm:table-cell px-2">
                     <span className="flex gap-2.5 text-[12px]">
                       <a href={links.linkedin} target="_blank" rel="noreferrer" className="text-info hover:underline">
                         LinkedIn
@@ -225,7 +225,7 @@ export function CompaniesView({ companies, apps, today, onSave }: CompaniesViewP
                       <option value={3}>Practice</option>
                     </select>
                   </td>
-                  <td className="px-4 text-right md:pr-6">
+                  <td className="hidden sm:table-cell px-4 text-right md:pr-6">
                     <button
                       type="button"
                       onClick={() => onSave(r.id, { excluded: !r.excluded })}
